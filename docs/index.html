@@ -137,7 +137,7 @@
         <a href="#customers">Customers</a>
         <a href="#mcp">MCP</a>
         <a href="#pricing">Pricing</a>
-        <a href="https://aeroops.hheylau.workers.dev/dashboard" class="nav-cta">Dashboard</a>
+        <a href="https://rotorops.hheylau.workers.dev/dashboard" class="nav-cta">Dashboard</a>
       </div>
     </div>
   </nav>
@@ -148,7 +148,7 @@
       <h1>Turn raw flight data into <span class="grad">actionable control insights</span></h1>
       <p>A cloud backend that ingests telemetry, runs sensor fusion, auto-tunes PID controllers, and maintains tamper-evident audit trails — for drone and robotics fleets.</p>
       <div class="hero-btns">
-        <a href="https://aeroops.hheylau.workers.dev/dashboard" class="btn btn-primary">Open Dashboard</a>
+        <a href="https://rotorops.hheylau.workers.dev/dashboard" class="btn btn-primary">Open Dashboard</a>
         <a href="#method" class="btn btn-ghost">Read the Method</a>
       </div>
     </div>
@@ -184,6 +184,22 @@
             <li>Before/after tune comparison with metrics</li>
             <li>Centralized fleet telemetry + AI copilot</li>
           </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE DEMO -->
+  <section id="demo">
+    <div class="container center">
+      <div class="section-label">Live Demo</div>
+      <h2>Try it right now — no signup</h2>
+      <p class="subtitle">Seed a synthetic 200-sample flight, run Madgwick fusion and PID tuning, and see the results in the dashboard.</p>
+      <button class="btn btn-primary" onclick="runDemo()" style="font-size:1rem;">Run Live Demo →</button>
+      <div id="demoResult" style="max-width:800px;margin:24px auto 0;text-align:left;display:none;">
+        <div class="method-block" style="text-align:left;">
+          <h3>Demo Results</h3>
+          <pre id="demoOut" style="background:var(--bg);padding:16px;border-radius:8px;overflow:auto;font-size:0.85rem;margin-top:12px;"></pre>
         </div>
       </div>
     </div>
@@ -324,7 +340,7 @@
       <p class="subtitle">AeroOps exposes a Model Context Protocol (MCP) server. AI agents like Claude and OpenCode can query telemetry, run fusion, run tuning, and read audit logs — programmatically.</p>
       <div class="mcp-block">
         <h3>Endpoint</h3>
-        <pre>POST https://aeroops.hheylau.workers.dev/mcp
+        <pre>POST https://rotorops.hheylau.workers.dev/mcp
 Content-Type: application/json
 
 {"jsonrpc":"2.0","id":1,"method":"tools/list"}</pre>
@@ -372,6 +388,66 @@ Content-Type: application/json
           <div class="author">Robotics Researcher</div>
           <div class="role">Bristol Robotics Laboratory</div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROI / VALUE -->
+  <section id="value">
+    <div class="container">
+      <div class="section-label">Why it pays for itself</div>
+      <h2>The math on buying AeroOps</h2>
+      <p class="subtitle">A crashed quad costs more than a year of AeroOps.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>🚁 One crash avoided</h3>
+          <p style="color:var(--muted);margin-top:8px;">Frame + motors + props + camera + battery: <strong style="color:var(--text);">$300–$800</strong>. A bad PID tune is a leading cause. One avoided crash pays for <strong style="color:var(--green);">2–3 years</strong> of Builder.</p>
+        </div>
+        <div class="card">
+          <h3>⏱️ Tuning time saved</h3>
+          <p style="color:var(--muted);margin-top:8px;">Manual PID tuning: <strong style="color:var(--text);">6–10 hours</strong> per build. AeroOps: <strong style="color:var(--green);">minutes</strong>. At $30/hr, that's <strong style="color:var(--green);">$180–$300</strong> saved per build.</p>
+        </div>
+        <div class="card">
+          <h3>🔥 Motor / ESC protection</h3>
+          <p style="color:var(--muted);margin-top:8px;">Unchecked resonance burns motors (<strong style="color:var(--text);">$25 each</strong>) and ESCs (<strong style="color:var(--text);">$40 each</strong>). FFT resonance detection catches it before it happens.</p>
+        </div>
+        <div class="card">
+          <h3>📄 Insurance & compliance</h3>
+          <p style="color:var(--muted);margin-top:8px;">A tamper-evident audit trail can reduce commercial insurance premiums and satisfy regulators. Priceless when a claim happens.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section id="compare">
+    <div class="container">
+      <div class="section-label">Why AeroOps</div>
+      <h2>Compared to the alternatives</h2>
+      <p class="subtitle">Most tools do one thing. AeroOps is the full gateway.</p>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;">
+          <thead>
+            <tr style="background:var(--bg2);">
+              <th style="padding:16px;text-align:left;font-size:0.9rem;">Feature</th>
+              <th style="padding:16px;text-align:center;color:var(--accent);">AeroOps</th>
+              <th style="padding:16px;text-align:center;color:var(--muted);">FPVTune</th>
+              <th style="padding:16px;text-align:center;color:var(--muted);">smarttune-cli</th>
+              <th style="padding:16px;text-align:center;color:var(--muted);">Manual</th>
+            </tr>
+          </thead>
+          <tbody style="font-size:0.9rem;">
+            <tr><td style="padding:14px 16px;border-top:1px solid var(--border);">PID tuning from logs</td><td style="text-align:center;color:var(--green);">✓</td><td style="text-align:center;color:var(--green);">✓</td><td style="text-align:center;color:var(--green);">✓</td><td style="text-align:center;color:var(--muted);">—</td></tr>
+            <tr><td style="padding:14px 16px;border-top:1px solid var(--border);">Sensor fusion (Madgwick)</td><td style="text-align:center;color:var(--green);">✓</td><td style="text-align:center;color:var(--red);">✗</td><td style="text-align:center;color:var(--red);">✗</td><td style="text-align:center;color:var(--red);">✗</td></tr>
+            <tr><td style="padding:14px 16px;border-top:1px solid var(--border);">Cloud-hosted (no install)</td><td style="text-align:center;color:var(--green);">✓</td><td style="text-align:center;color:var(--green);">✓</td><td style="text-align:center;color:var(--red);">✗</td><td style="text-align:center;color:var(--green);">✓</td></tr>
+            <tr><td style="padding:14px 16px;border-top:1px solid var(--border);">Multi-platform (Betaflight/ArduPilot/PX4)</td><td style="text-align:center;color:var(--green);">✓</td><td style="text-align:center;color:var(--amber);">Betaflight</td><td style="text-align:center;color:var(--green);">✓</td><td style="text-align:center;color:var(--green);">✓</td></tr>
+            <tr><td style="padding:14px 16px;border-top:1px solid var(--border);">Tamper-evident audit log</td><td style="text-align:center;color:var(--green);">✓</td><td style="text-align:center;color:var(--red);">✗</td><td style="text-align:center;color:var(--red);">✗</td><td style="text-align:center;color:var(--red);">✗</td></tr>
+            <tr><td style="padding:14px 16px;border-top:1px solid var(--border);">AI copilot</td><td style="text-align:center;color:var(--green);">✓</td><td style="text-align:center;color:var(--red);">✗</td><td style="text-align:center;color:var(--red);">✗</td><td style="text-align:center;color:var(--red);">✗</td></tr>
+            <tr><td style="padding:14px 16px;border-top:1px solid var(--border);">MCP / AI agent access</td><td style="text-align:center;color:var(--green);">✓</td><td style="text-align:center;color:var(--red);">✗</td><td style="text-align:center;color:var(--red);">✗</td><td style="text-align:center;color:var(--red);">✗</td></tr>
+            <tr><td style="padding:14px 16px;border-top:1px solid var(--border);">Fleet management</td><td style="text-align:center;color:var(--green);">✓</td><td style="text-align:center;color:var(--red);">✗</td><td style="text-align:center;color:var(--red);">✗</td><td style="text-align:center;color:var(--red);">✗</td></tr>
+            <tr><td style="padding:14px 16px;border-top:1px solid var(--border);">Free tier</td><td style="text-align:center;color:var(--green);">✓</td><td style="text-align:center;color:var(--red);">✗</td><td style="text-align:center;color:var(--green);">✓</td><td style="text-align:center;color:var(--green);">✓</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -433,8 +509,8 @@ Content-Type: application/json
       <div class="contact-links">
         <a href="https://github.com/altcar">GitHub</a>
         <a href="https://www.linkedin.com/in/shalevl/">LinkedIn</a>
-        <a href="https://aeroops.hheylau.workers.dev">Live Service</a>
-        <a href="https://aeroops.hheylau.workers.dev/dashboard">Dashboard</a>
+        <a href="https://rotorops.hheylau.workers.dev">Live Service</a>
+        <a href="https://rotorops.hheylau.workers.dev/dashboard">Dashboard</a>
       </div>
     </div>
   </section>
@@ -442,11 +518,36 @@ Content-Type: application/json
   <footer>
     <div class="container">
       <p>© 2026 Shalev Lau · AeroOps · Bristol, UK</p>
-      <p><a href="https://github.com/altcar/rotorops">GitHub</a> · <a href="https://aeroops.hheylau.workers.dev">Live Service</a> · <a href="https://aeroops.hheylau.workers.dev/mcp">MCP</a></p>
+      <p><a href="https://github.com/altcar/rotorops">GitHub</a> · <a href="https://rotorops.hheylau.workers.dev">Live Service</a> · <a href="https://rotorops.hheylau.workers.dev/mcp">MCP</a></p>
     </div>
   </footer>
 
   <script>
+    async function runDemo() {
+      const out = document.getElementById('demoOut');
+      const box = document.getElementById('demoResult');
+      box.style.display = 'block';
+      out.textContent = 'Running demo...';
+      try {
+        const r = await fetch('https://rotorops.hheylau.workers.dev/demo', { method: 'POST' });
+        const d = await r.json();
+        if (d.ok) {
+          out.textContent = JSON.stringify({
+            pilot: d.demo.pilot_id,
+            vehicle: d.demo.vehicle_id,
+            session: d.demo.session_id,
+            samples: d.demo.samples,
+            fusion_sample: d.demo.fusion,
+            tuning: d.demo.tuning,
+            dashboard: 'https://rotorops.hheylau.workers.dev/dashboard'
+          }, null, 2);
+        } else {
+          out.textContent = 'Error: ' + JSON.stringify(d);
+        }
+      } catch (e) {
+        out.textContent = 'Error: ' + e.message;
+      }
+    }
     document.addEventListener('DOMContentLoaded', function() {
       if (typeof renderMathInElement !== 'undefined') {
         renderMathInElement(document.body, {

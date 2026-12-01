@@ -1,0 +1,37 @@
+name: Docker Build & Smoke Test
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  docker-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image
+        run: docker build -t aeroops-test .
+
+      - name: Run smoke tests (retry up to 3 times)
+        id: test
+        run: |
+          for i in 1 2 3; do
+            echo "Attempt $i/3..."
+            if docker run --rm -e BASE_URL=https://rotorops.hheylau.workers.dev aeroops-test; then
+              echo "Tests passed on attempt $i"
+              exit 0
+            fi
+            echo "Attempt $i failed, retrying in 10s..."
+            sleep 10
+          done
+          echo "Tests failed after 3 attempts"
+          exit 1
+
+      - name: Report
+        if: always()
+        run: echo "Docker image built and smoke tests completed"

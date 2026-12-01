@@ -55,6 +55,35 @@ Existing tools are either closed SaaS (FPVTune) or offline CLI (smarttune-cli). 
 | POST | `/mcp` | MCP JSON-RPC endpoint |
 | GET | `/dashboard` | Audit + rulebook approval (minimal UI) |
 
+## Live demo
+
+```bash
+curl -X POST https://rotorops.hheylau.workers.dev/demo
+```
+
+Seeds a synthetic 200-sample flight, runs Madgwick fusion and PID tuning, and returns the results. Open the [dashboard](https://rotorops.hheylau.workers.dev/dashboard) to inspect the audit log.
+
+## Testing
+
+```bash
+# Smoke test against the live service
+node tests/test.js
+
+# Or against a local URL
+BASE_URL=http://localhost:8787 node tests/test.js
+```
+
+25 tests covering health, pilots, vehicles, sessions, telemetry, fusion, tuning, audit, allowlist, copilot, MCP, demo, dashboard, and error handling.
+
+### Docker
+
+```bash
+docker build -t aeroops-test .
+docker run --rm -e BASE_URL=https://rotorops.hheylau.workers.dev aeroops-test
+```
+
+The `Docker Build & Smoke Test` GitHub Actions workflow builds the image and retries the test suite up to 3 times.
+
 ## Deployment
 
 ### Automatic (Cloudflare Builds — git connected)
