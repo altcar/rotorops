@@ -168,12 +168,28 @@
     </div>
   </section>
 
+  <!-- DASHBOARD PREVIEW -->
+  <section>
+    <div class="container center">
+      <div class="section-label">The Dashboard</div>
+      <h2>Audit and rulebook approval, at a glance</h2>
+      <p class="subtitle">The service is headless. The dashboard exists for one reason: to check the audit chain and approve rulebooks.</p>
+      <img src="./img/dashboard-preview.svg" alt="AeroOps dashboard preview" style="width:100%;max-width:900px;border-radius:12px;border:1px solid var(--border);margin-top:8px;" />
+      <div style="margin-top:24px;">
+        <a href="https://rotorops.hheylau.workers.dev/dashboard" class="btn btn-primary">Open the live dashboard</a>
+      </div>
+    </div>
+  </section>
+
   <!-- PROBLEM -->
   <section id="problem">
     <div class="container">
       <div class="section-label">The Problem</div>
       <h2>PID tuning is hard, manual, and error-prone</h2>
       <p class="subtitle">Every drone and robot builder faces the same painful loop: fly, crash, analyze blackbox, tweak gains, repeat.</p>
+      <div style="text-align:center;margin-bottom:32px;">
+        <img src="./img/drone.svg" alt="Drone with telemetry overlay" style="width:100%;max-width:420px;border-radius:12px;border:1px solid var(--border);" />
+      </div>
       <div class="problem-grid">
         <div>
           <h3 style="margin-bottom: 16px; color: #ef4444;">Without AeroOps</h3>
@@ -242,6 +258,10 @@
           $$X[k] = \sum_{n=0}^{N-1} x[n] \cdot e^{-j2\pi kn/N}$$
         </div>
         <p>The magnitude spectrum \(|X[k]|\) reveals dominant frequencies. We recommend a gyro low-pass filter at \(2\times\) the lowest significant peak to attenuate noise without adding latency.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0;">
+          <img src="./img/fft-spectrum.svg" alt="FFT spectrum" style="width:100%;border-radius:10px;border:1px solid var(--border);" />
+          <img src="./img/pid-response.svg" alt="PID step response" style="width:100%;border-radius:10px;border:1px solid var(--border);" />
+        </div>
         <div class="graph-container">
           <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
             <rect width="600" height="200" fill="#080c16" rx="8"/>

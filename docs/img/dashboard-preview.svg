@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360">
+  <rect width="600" height="360" fill="#f6f7f9"/>
+  <!-- nav -->
+  <rect width="600" height="40" fill="#ffffff" stroke="#e2e8f0"/>
+  <circle cx="20" cy="20" r="5" fill="#16a34a"/>
+  <text x="32" y="24" fill="#2563eb" font-family="system-ui" font-size="12" font-weight="700">AeroOps Dashboard</text>
+  <text x="500" y="24" fill="#718096" font-family="system-ui" font-size="10">Website · Docs · GitHub</text>
+  <!-- stat cards -->
+  <g>
+    <rect x="20" y="56" width="130" height="64" rx="8" fill="#fff" stroke="#e2e8f0"/>
+    <text x="32" y="76" fill="#718096" font-family="system-ui" font-size="8" letter-spacing="1">VEHICLES</text>
+    <text x="32" y="104" fill="#2563eb" font-family="system-ui" font-size="22" font-weight="700">2</text>
+    <rect x="160" y="56" width="130" height="64" rx="8" fill="#fff" stroke="#e2e8f0"/>
+    <text x="172" y="76" fill="#718096" font-family="system-ui" font-size="8" letter-spacing="1">SESSIONS</text>
+    <text x="172" y="104" fill="#2563eb" font-family="system-ui" font-size="22" font-weight="700">1</text>
+    <rect x="300" y="56" width="130" height="64" rx="8" fill="#fff" stroke="#e2e8f0"/>
+    <text x="312" y="76" fill="#718096" font-family="system-ui" font-size="8" letter-spacing="1">AUDIT</text>
+    <text x="312" y="104" fill="#2563eb" font-family="system-ui" font-size="22" font-weight="700">7</text>
+    <rect x="440" y="56" width="140" height="64" rx="8" fill="#fff" stroke="#e2e8f0"/>
+    <text x="452" y="76" fill="#718096" font-family="system-ui" font-size="8" letter-spacing="1">SERVICE</text>
+    <text x="452" y="104" fill="#1a202c" font-family="system-ui" font-size="22" font-weight="700">OK</text>
+  </g>
+  <!-- tabs -->
+  <text x="20" y="148" fill="#2563eb" font-family="system-ui" font-size="11" font-weight="600">Audit Log</text>
+  <text x="90" y="148" fill="#718096" font-family="system-ui" font-size="11">Rulebook</text>
+  <text x="160" y="148" fill="#718096" font-family="system-ui" font-size="11">Telemetry</text>
+  <text x="235" y="148" fill="#718096" font-family="system-ui" font-size="11">Sessions</text>
+  <text x="300" y="148" fill="#718096" font-family="system-ui" font-size="11">MCP</text>
+  <text x="345" y="148" fill="#718096" font-family="system-ui" font-size="11">Charts</text>
+  <line x1="20" y1="156" x2="580" y2="156" stroke="#e2e8f0"/>
+  <!-- table -->
+  <rect x="20" y="172" width="560" height="168" rx="8" fill="#fff" stroke="#e2e8f0"/>
+  <rect x="20" y="172" width="560" height="28" rx="8" fill="#f6f7f9"/>
+  <g fill="#718096" font-family="system-ui" font-size="8" letter-spacing="1">
+    <text x="32" y="190">#</text><text x="60" y="190">TIME</text><text x="200" y="190">ACTION</text><text x="340" y="190">PAYLOAD</text><text x="480" y="190">HASH</text>
+  </g>
+  <g fill="#1a202c" font-family="monospace" font-size="8">
+    <text x="32" y="212">7</text><text x="60" y="212">2026-12-01T18:50</text><text x="200" y="212">demo_seeded</text><text x="340" y="212">{"session_id":"sess-demo"}</text><text x="480" y="212">a3f9c2d1e8b7…</text>
+    <text x="32" y="230">6</text><text x="60" y="230">2026-12-01T18:50</text><text x="200" y="230">tuning_run</text><text x="340" y="230">{"axis":"roll"}</text><text x="480" y="230">7b2e1f4a9c3d…</text>
+    <text x="32" y="248">5</text><text x="60" y="248">2026-12-01T18:50</text><text x="200" y="248">fusion_run</text><text x="340" y="248">{"samples":200}</text><text x="480" y="248">e91a5c7d2b4f…</text>
+    <text x="32" y="266">4</text><text x="60" y="266">2026-12-01T18:50</text><text x="200" y="266">telemetry_ingested</text><text x="340" y="266">{"count":200}</text><text x="480" y="266">4d8f2a1c9e6b…</text>
+    <text x="32" y="284">3</text><text x="60" y="284">2026-12-01T18:50</text><text x="200" y="284">session_started</text><text x="340" y="284">{"id":"sess-demo"}</text><text x="480" y="284">c2b7e4f1a8d3…</text>
+  </g>
+  <text x="20" y="350" fill="#16a34a" font-family="system-ui" font-size="9">✓ chain intact (7)</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" width="500" height="300">
+  <rect width="500" height="300" fill="#0b1220"/>
+  <!-- axes -->
+  <line x1="50" y1="250" x2="470" y2="250" stroke="#1e293b" stroke-width="1"/>
+  <line x1="50" y1="30" x2="50" y2="250" stroke="#1e293b" stroke-width="1"/>
+  <text x="260" y="285" text-anchor="middle" fill="#64748b" font-family="system-ui" font-size="11">time (s)</text>
+  <text x="14" y="140" text-anchor="middle" fill="#64748b" font-family="system-ui" font-size="11" transform="rotate(-90 14 140)">response</text>
+  <!-- setpoint -->
+  <line x1="50" y1="90" x2="470" y2="90" stroke="#475569" stroke-width="1" stroke-dasharray="6,4"/>
+  <text x="430" y="82" fill="#64748b" font-family="monospace" font-size="10">setpoint</text>
+  <!-- overshoot line -->
+  <line x1="50" y1="60" x2="470" y2="60" stroke="#ef4444" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+  <text x="430" y="54" fill="#ef4444" font-family="monospace" font-size="10">peak</text>
+  <!-- response curve -->
+  <path d="M 50 250 C 90 250 110 120 150 75 C 175 50 195 65 220 85 C 245 105 260 95 290 92 C 330 88 380 90 470 90" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+  <!-- rise time marker -->
+  <line x1="150" y1="75" x2="150" y2="250" stroke="#06b6d4" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="155" y="240" fill="#06b6d4" font-family="monospace" font-size="10">rise</text>
+  <!-- settling marker -->
+  <line x1="290" y1="92" x2="290" y2="250" stroke="#22c55e" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="295" y="240" fill="#22c55e" font-family="monospace" font-size="10">settle</text>
+  <text x="20" y="20" fill="#3b82f6" font-family="monospace" font-size="12">PID STEP RESPONSE</text>
+</svg>
