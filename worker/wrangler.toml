@@ -1,0 +1,13 @@
+name = "rotorops"
+main = "index.js"
+compatibility_date = "2024-11-01"
+
+[[kv_namespaces]]
+binding = "STORE"
+id = "06b9758742374765a118d8294edf74d3"
+
+[ai]
+binding = "AI"
+
+[vars]
+# Non-secret configuration

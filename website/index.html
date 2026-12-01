@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RotorOps — Flight Operations Gateway for Drone & Robotics</title>
+  <meta name="description" content="Cloud backend gateway for drone and robotics fleets. Telemetry ingestion, sensor fusion, PID auto-tuning, AI copilot, tamper-evident audit log.">
+  <style>
+    :root { --bg:#0b1220; --card:#141c2e; --border:#2a3550; --accent:#4fd1a5; --text:#e6eaf2; --muted:#9aa4bf; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    nav { padding: 20px 0; border-bottom: 1px solid var(--border); }
+    nav .container { display: flex; justify-content: space-between; align-items: center; }
+    nav a { color: var(--text); text-decoration: none; margin-left: 20px; }
+    nav a:hover { color: var(--accent); }
+    .logo { font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+    hero { display: block; padding: 80px 0 60px; text-align: center; }
+    hero h1 { font-size: 3rem; margin-bottom: 16px; }
+    hero h1 span { color: var(--accent); }
+    hero p { font-size: 1.2rem; color: var(--muted); max-width: 700px; margin: 0 auto 32px; }
+    .btn { display: inline-block; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; margin: 8px; }
+    .btn-primary { background: var(--accent); color: #0b1220; }
+    .btn-secondary { border: 1px solid var(--accent); color: var(--accent); }
+    section { padding: 60px 0; }
+    h2 { font-size: 2rem; margin-bottom: 12px; text-align: center; }
+    .subtitle { text-align: center; color: var(--muted); margin-bottom: 40px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .card h3 { color: var(--accent); margin-bottom: 8px; }
+    .card .price { font-size: 2.5rem; font-weight: 700; margin: 16px 0; }
+    .card .price span { font-size: 1rem; color: var(--muted); font-weight: 400; }
+    .card ul { list-style: none; margin: 16px 0; }
+    .card ul li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+    .card ul li:last-child { border: none; }
+    .card ul li::before { content: "✓ "; color: var(--accent); }
+    .contact { text-align: center; }
+    .contact a { color: var(--accent); }
+    footer { padding: 40px 0; border-top: 1px solid var(--border); text-align: center; color: var(--muted); }
+    .badge { display: inline-block; background: var(--accent); color: #0b1220; padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <div class="logo">RotorOps</div>
+      <div>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <a href="https://rotorops.hheylau.workers.dev/dashboard">Dashboard</a>
+      </div>
+    </div>
+  </nav>
+
+  <hero>
+    <div class="container">
+      <div class="badge">Flight Operations Gateway</div>
+      <h1>Control systems <span>as a service</span> for drones & robots</h1>
+      <p>Telemetry ingestion, Madgwick sensor fusion, PID auto-tuning, AI copilot, and tamper-evident audit logs — built for drone and robotics enthusiasts.</p>
+      <a href="https://rotorops.hheylau.workers.dev/dashboard" class="btn btn-primary">Try the Dashboard</a>
+      <a href="#pricing" class="btn btn-secondary">View Pricing</a>
+    </div>
+  </hero>
+
+  <section id="features">
+    <div class="container">
+      <h2>What RotorOps does</h2>
+      <p class="subtitle">A cloud backend gateway that turns raw flight data into actionable control insights.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Telemetry ingestion</h3>
+          <p>Batched IMU, GPS, battery, motor data. Validated and stored per flight session. Protocol-agnostic JSON schema.</p>
+        </div>
+        <div class="card">
+          <h3>Sensor fusion</h3>
+          <p>Madgwick AHRS runs on raw gyro/accel data → clean roll/pitch/yaw estimates. Detect drift and vibration.</p>
+        </div>
+        <div class="card">
+          <h3>PID auto-tuning</h3>
+          <p>FFT gyro analysis finds resonance peaks. Ziegler-Nichols suggests gains. Step-response metrics validate the tune.</p>
+        </div>
+        <div class="card">
+          <h3>AI copilot</h3>
+          <p>Ask "why is my roll oscillating?" and get context-aware answers from your flight data.</p>
+        </div>
+        <div class="card">
+          <h3>Audit log</h3>
+          <p>SHA-256 hash-chained, tamper-evident trail for compliance, insurance, and post-incident analysis.</p>
+        </div>
+        <div class="card">
+          <h3>MCP access</h3>
+          <p>AI agents (Claude, OpenCode) can query telemetry, run fusion, run tuning, and read audit logs via JSON-RPC.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <h2>Pricing</h2>
+      <p class="subtitle">Start free. Scale as your fleet grows.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Hobbyist</h3>
+          <div class="price">$0 <span>/ month</span></div>
+          <ul>
+            <li>1 pilot, 3 vehicles</li>
+            <li>10 flight sessions / month</li>
+            <li>1,000 telemetry samples / session</li>
+            <li>Sensor fusion + basic tuning</li>
+            <li>Community support</li>
+          </ul>
+          <a href="mailto:connecti@shalev.eu.org?subject=RotorOps%20Hobbyist" class="btn btn-secondary">Get started</a>
+        </div>
+        <div class="card">
+          <h3>Builder</h3>
+          <div class="price">$19 <span>/ month</span></div>
+          <ul>
+            <li>5 pilots, 25 vehicles</li>
+            <li>Unlimited sessions</li>
+            <li>50,000 samples / session</li>
+            <li>Full tuning + AI copilot</li>
+            <li>Audit log export</li>
+            <li>Email support</li>
+          </ul>
+          <a href="mailto:connecti@shalev.eu.org?subject=RotorOps%20Builder" class="btn btn-primary">Subscribe</a>
+        </div>
+        <div class="card">
+          <h3>Fleet</h3>
+          <div class="price">$99 <span>/ month</span></div>
+          <ul>
+            <li>Unlimited pilots & vehicles</li>
+            <li>Unlimited sessions & samples</li>
+            <li>Multi-tenant dashboard</li>
+            <li>Priority AI copilot</li>
+            <li>Compliance audit export</li>
+            <li>Priority support + onboarding</li>
+          </ul>
+          <a href="mailto:connecti@shalev.eu.org?subject=RotorOps%20Fleet" class="btn btn-primary">Contact sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container contact">
+      <h2>Get in touch</h2>
+      <p>Questions, feature requests, or enterprise inquiries?</p>
+      <p style="margin-top: 16px;">
+        <a href="mailto:connecti@shalev.eu.org" class="btn btn-primary">connecti@shalev.eu.org</a>
+      </p>
+      <p style="margin-top: 24px; color: var(--muted);">
+        GitHub: <a href="https://github.com/altcar">github.com/altcar</a> ·
+        LinkedIn: <a href="https://www.linkedin.com/in/shalevl/">linkedin.com/in/shalevl</a>
+      </p>
+      <p style="margin-top: 8px; color: var(--muted);">Bristol, UK</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Shalev Lau · RotorOps · Bristol, UK</p>
+      <p style="margin-top: 8px;"><a href="https://github.com/altcar/rotorops">GitHub</a> · <a href="https://rotorops.hheylau.workers.dev">Live Service</a></p>
+    </div>
+  </footer>
+</body>
+</html>
