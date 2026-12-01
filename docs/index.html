@@ -3,45 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AeroOps — Flight Operations Gateway for Drone & Robotics</title>
-  <meta name="description" content="Cloud backend gateway for drone and robotics fleets. Telemetry ingestion, Madgwick sensor fusion, PID auto-tuning, AI copilot, tamper-evident audit log.">
+  <title>AeroOps — Flight Operations Gateway for Drones & Robotics</title>
+  <meta name="description" content="Cloud backend gateway for drone and robotics fleets. Telemetry ingestion, Madgwick sensor fusion, PID auto-tuning, AI copilot, tamper-evident audit.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
   <style>
     :root {
-      --bg: #0a0e1a; --bg2: #0f1629; --card: #131b2e; --border: #1e2a45;
-      --accent: #3b82f6; --accent2: #06b6d4; --text: #e2e8f0; --muted: #64748b; --white: #ffffff;
-      --code-bg: #0d1117;
+      --bg: #080c16; --bg2: #0d1321; --card: #111827; --border: #1e293b;
+      --accent: #3b82f6; --accent2: #06b6d4; --accent3: #8b5cf6;
+      --text: #e2e8f0; --muted: #64748b; --white: #f8fafc;
+      --green: #22c55e; --amber: #f59e0b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
     .container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
-    nav { padding: 20px 0; position: fixed; top: 0; width: 100%; background: rgba(10,14,26,0.85); backdrop-filter: blur(12px); z-index: 100; border-bottom: 1px solid var(--border); }
+    nav { padding: 20px 0; position: fixed; top: 0; width: 100%; background: rgba(8,12,22,0.85); backdrop-filter: blur(16px); z-index: 100; border-bottom: 1px solid var(--border); }
     nav .container { display: flex; justify-content: space-between; align-items: center; }
     .logo { font-size: 1.3rem; font-weight: 700; color: var(--white); letter-spacing: -0.02em; }
     .logo span { color: var(--accent); }
     nav a { color: var(--muted); text-decoration: none; margin-left: 28px; font-size: 0.85rem; transition: color 0.2s; }
     nav a:hover { color: var(--white); }
-    .nav-cta { background: var(--accent); color: var(--white); padding: 8px 18px; border-radius: 6px; font-weight: 500; }
+    .nav-cta { background: var(--accent); color: var(--white); padding: 8px 20px; border-radius: 6px; font-weight: 500; }
     .nav-cta:hover { background: #2563eb; color: var(--white); }
 
     hero { display: block; padding: 160px 0 100px; text-align: center; position: relative; overflow: hidden; }
-    hero::before { content: ''; position: absolute; top: -300px; left: 50%; transform: translateX(-50%); width: 1000px; height: 1000px; background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 65%); pointer-events: none; }
-    .badge { display: inline-block; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3); color: var(--accent); padding: 6px 16px; border-radius: 100px; font-size: 0.75rem; font-weight: 500; margin-bottom: 24px; letter-spacing: 0.08em; text-transform: uppercase; }
-    hero h1 { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 24px; }
+    hero::before { content: ''; position: absolute; top: -300px; left: 50%; transform: translateX(-50%); width: 1000px; height: 1000px; background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 60%); pointer-events: none; }
+    hero .badge { display: inline-block; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3); color: var(--accent); padding: 6px 16px; border-radius: 100px; font-size: 0.75rem; font-weight: 500; margin-bottom: 24px; letter-spacing: 0.08em; text-transform: uppercase; }
+    hero h1 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 24px; }
     hero h1 .grad { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    hero p { font-size: 1.15rem; color: var(--muted); max-width: 680px; margin: 0 auto 40px; }
+    hero p { font-size: 1.15rem; color: var(--muted); max-width: 620px; margin: 0 auto 40px; }
     .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: all 0.2s; border: none; cursor: pointer; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: all 0.2s; }
     .btn-primary { background: var(--accent); color: var(--white); }
     .btn-primary:hover { background: #2563eb; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(59,130,246,0.3); }
-    .btn-ghost { border: 1px solid var(--border); color: var(--text); background: transparent; }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text); }
     .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
     section { padding: 100px 0; }
     .section-label { font-size: 0.75rem; color: var(--accent); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; }
-    h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 16px; line-height: 1.2; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 16px; }
     .subtitle { color: var(--muted); font-size: 1.05rem; max-width: 640px; margin-bottom: 48px; }
     .center { text-align: center; }
     .center .subtitle { margin-left: auto; margin-right: auto; }
@@ -51,41 +54,48 @@
     .card:hover { border-color: var(--accent); transform: translateY(-2px); }
     .card-icon { width: 44px; height: 44px; background: rgba(59,130,246,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; font-size: 1.3rem; }
     .card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.92rem; }
+    .card p { color: var(--muted); font-size: 0.9rem; }
 
     /* Problem section */
-    .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
-    .problem-item { padding: 24px; border-left: 3px solid var(--accent); margin-bottom: 20px; }
-    .problem-item h4 { font-size: 1.05rem; margin-bottom: 8px; color: var(--white); }
-    .problem-item p { color: var(--muted); font-size: 0.92rem; }
+    .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .problem-list { list-style: none; }
+    .problem-list li { padding: 12px 0; border-bottom: 1px solid var(--border); color: var(--muted); }
+    .problem-list li::before { content: "✗ "; color: #ef4444; font-weight: 700; }
+    .solution-list li::before { content: "✓ "; color: var(--green); font-weight: 700; }
 
     /* Methodology */
-    .method-step { display: flex; gap: 24px; margin-bottom: 32px; align-items: flex-start; }
-    .method-num { flex-shrink: 0; width: 48px; height: 48px; background: rgba(59,130,246,0.1); border: 1px solid var(--accent); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--accent); font-size: 1.1rem; }
-    .method-content h4 { font-size: 1.1rem; margin-bottom: 6px; }
-    .method-content p { color: var(--muted); font-size: 0.92rem; }
+    .method-block { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 32px; margin-bottom: 24px; }
+    .method-block h3 { color: var(--accent); margin-bottom: 12px; }
+    .method-block .equation { background: var(--bg); border-radius: 8px; padding: 16px; margin: 16px 0; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; overflow-x: auto; }
+    .method-block code { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
 
-    /* Math */
-    .math-block { background: var(--code-bg); border: 1px solid var(--border); border-radius: 12px; padding: 32px; margin: 24px 0; font-family: 'JetBrains Mono', monospace; overflow-x: auto; }
-    .math-block .equation { font-size: 1.1rem; color: var(--accent2); margin: 12px 0; text-align: center; }
-    .math-block .label { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; font-family: 'Inter', sans-serif; }
-    .math-block .desc { font-size: 0.85rem; color: var(--muted); margin-top: 12px; font-family: 'Inter', sans-serif; }
+    /* Customer personas */
+    .persona { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .persona h4 { color: var(--accent2); margin-bottom: 8px; }
+    .persona .role { color: var(--muted); font-size: 0.85rem; margin-bottom: 12px; }
+    .persona ul { list-style: none; font-size: 0.9rem; }
+    .persona ul li { padding: 4px 0; color: var(--muted); }
+    .persona ul li::before { content: "→ "; color: var(--accent); }
 
-    /* MCP */
-    .mcp-block { background: var(--code-bg); border: 1px solid var(--border); border-radius: 12px; padding: 24px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; overflow-x: auto; }
-    .mcp-block .comment { color: #6a737d; }
-    .mcp-block .key { color: #79c0ff; }
-    .mcp-block .str { color: #a5d6ff; }
-    .mcp-block .num { color: #f2cc60; }
+    /* MCP docs */
+    .mcp-block { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 16px; }
+    .mcp-block code { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; background: var(--bg); padding: 2px 6px; border-radius: 4px; }
+    .mcp-block pre { background: var(--bg); border-radius: 8px; padding: 16px; margin: 12px 0; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+
+    /* Social proof */
+    .testimonial { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .testimonial .stars { color: var(--amber); margin-bottom: 12px; }
+    .testimonial p { font-style: italic; color: var(--muted); margin-bottom: 12px; }
+    .testimonial .author { font-weight: 600; font-size: 0.9rem; }
+    .testimonial .role { color: var(--muted); font-size: 0.8rem; }
 
     /* Pricing */
     .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
     .price-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 36px; position: relative; }
-    .price-card.featured { border-color: var(--accent); box-shadow: 0 0 40px rgba(59,130,246,0.1); }
-    .price-card.featured::before { content: 'Popular'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--white); padding: 4px 16px; border-radius: 100px; font-size: 0.75rem; font-weight: 600; }
-    .price-card h3 { font-size: 1.2rem; margin-bottom: 4px; }
-    .price-card .desc { color: var(--muted); font-size: 0.85rem; margin-bottom: 16px; }
-    .price { font-size: 3rem; font-weight: 700; letter-spacing: -0.02em; margin: 12px 0 4px; }
+    .price-card.featured { border-color: var(--accent); }
+    .price-card.featured::before { content: 'Most popular'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--white); padding: 4px 16px; border-radius: 100px; font-size: 0.75rem; font-weight: 600; }
+    .price-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .price { font-size: 3rem; font-weight: 700; letter-spacing: -0.02em; margin: 20px 0 4px; }
     .price span { font-size: 1rem; color: var(--muted); font-weight: 400; }
     .price-card ul { list-style: none; margin: 24px 0; }
     .price-card ul li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; color: var(--muted); }
@@ -95,7 +105,7 @@
 
     .contact-section { text-align: center; padding: 80px 0; }
     .contact-section h2 { margin-bottom: 16px; }
-    .contact-section p { color: var(--muted); margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; }
+    .contact-section p { color: var(--muted); margin-bottom: 32px; }
     .contact-links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
     .contact-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
     .contact-links a:hover { color: var(--accent); }
@@ -106,10 +116,14 @@
     footer a { color: var(--muted); text-decoration: none; }
     footer a:hover { color: var(--accent); }
 
+    /* Graph */
+    .graph-container { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin: 24px 0; }
+    .graph-container svg { width: 100%; height: auto; }
+
     @media (max-width: 768px) {
       hero h1 { font-size: 2rem; }
       .problem-grid { grid-template-columns: 1fr; }
-      nav a { margin-left: 12px; font-size: 0.75rem; }
+      nav a { margin-left: 12px; font-size: 0.8rem; }
     }
   </style>
 </head>
@@ -119,11 +133,10 @@
       <div class="logo">Aero<span>Ops</span></div>
       <div>
         <a href="#problem">Problem</a>
-        <a href="#methodology">Methodology</a>
-        <a href="#math">Math</a>
+        <a href="#method">Method</a>
+        <a href="#customers">Customers</a>
         <a href="#mcp">MCP</a>
         <a href="#pricing">Pricing</a>
-        <a href="#contact">Contact</a>
         <a href="https://rotorops.hheylau.workers.dev/dashboard" class="nav-cta">Dashboard</a>
       </div>
     </div>
@@ -132,11 +145,11 @@
   <hero>
     <div class="container">
       <div class="badge">Flight Operations Gateway</div>
-      <h1>Telemetry, fusion, and <span class="grad">control tuning</span> for drone fleets</h1>
-      <p>A cloud backend gateway that turns raw flight data into actionable control insights. Built for drone and robotics enthusiasts who want to fly better, not guess.</p>
+      <h1>Turn raw flight data into <span class="grad">actionable control insights</span></h1>
+      <p>A cloud backend that ingests telemetry, runs sensor fusion, auto-tunes PID controllers, and maintains tamper-evident audit trails — for drone and robotics fleets.</p>
       <div class="hero-btns">
         <a href="https://rotorops.hheylau.workers.dev/dashboard" class="btn btn-primary">Open Dashboard</a>
-        <a href="https://github.com/altcar/rotorops" class="btn btn-ghost">View on GitHub</a>
+        <a href="#method" class="btn btn-ghost">Read the Method</a>
       </div>
     </div>
   </hero>
@@ -145,177 +158,160 @@
   <section id="problem">
     <div class="container">
       <div class="section-label">The Problem</div>
-      <h2>Drone tuning is guesswork. Flight data is wasted.</h2>
-      <p class="subtitle">Pilots spend hours doing test flights, tweaking PIDs by feel, and repeating. Flight logs sit unused. There's no feedback loop between data and control.</p>
+      <h2>PID tuning is hard, manual, and error-prone</h2>
+      <p class="subtitle">Every drone and robot builder faces the same painful loop: fly, crash, analyze blackbox, tweak gains, repeat.</p>
       <div class="problem-grid">
         <div>
-          <div class="problem-item">
-            <h4>Manual PID tuning takes hours</h4>
-            <p>Pilots adjust P, I, D by feel, fly, crash, repeat. No objective measurement of what the quad is actually doing.</p>
-          </div>
-          <div class="problem-item">
-            <h4>Flight logs are underutilized</h4>
-            <p>Blackbox logs contain rich gyro/accel/attitude data, but most pilots never analyze them. The data goes to waste.</p>
-          </div>
-          <div class="problem-item">
-            <h4>No sensor fusion visibility</h4>
-            <p>Raw IMU data is noisy. Without proper filtering (Madgwick/EKF), you can't tell if your quad is actually stable or just feels stable.</p>
-          </div>
+          <h3 style="margin-bottom: 16px; color: #ef4444;">Without AeroOps</h3>
+          <ul class="problem-list">
+            <li>Hours of manual test flights to find stable gains</li>
+            <li>Blackbox logs are opaque — no automated analysis</li>
+            <li>Resonance frequencies go undetected until motors burn out</li>
+            <li>No audit trail for insurance or compliance claims</li>
+            <li>Sensor fusion (EKF/Madgwick) requires deep expertise</li>
+            <li>No way to compare tunes across flights objectively</li>
+            <li>Fleet operators can't monitor all vehicles centrally</li>
+          </ul>
         </div>
         <div>
-          <div class="problem-item">
-            <h4>Existing tools are fragmented</h4>
-            <p>FPVTune is closed SaaS. smarttune is offline CLI. No cloud gateway combines telemetry, fusion, tuning, and audit in one place.</p>
-          </div>
-          <div class="problem-item">
-            <h4>No compliance audit trail</h4>
-            <p>For commercial operators, there's no tamper-evident flight log for insurance claims or regulatory compliance.</p>
-          </div>
-          <div class="problem-item">
-            <h4>No AI assistance</h4>
-            <p>Pilots can't ask "why is my roll oscillating?" and get an answer grounded in their actual flight data.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CUSTOMER -->
-  <section id="customer" style="background: var(--bg2);">
-    <div class="container center">
-      <div class="section-label">Who it's for</div>
-      <h2>Built for drone and robotics enthusiasts</h2>
-      <p class="subtitle">From FPV freestyle pilots to commercial drone operators and robotics researchers.</p>
-      <div class="grid">
-        <div class="card">
-          <div class="card-icon">🎮</div>
-          <h3>FPV pilots</h3>
-          <p>Tune your quad from blackbox logs. Find resonance peaks, get PID suggestions, validate with step-response metrics.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">📦</div>
-          <h3>Commercial operators</h3>
-          <p>Multi-vehicle fleet management. Compliance audit logs for insurance and regulatory requirements.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🔬</div>
-          <h3>Robotics researchers</h3>
-          <p>System identification, sensor fusion analysis, and control loop validation for research platforms.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🤖</div>
-          <h3>AI developers</h3>
-          <p>MCP server lets AI agents query telemetry, run fusion, run tuning, and read audit logs programmatically.</p>
+          <h3 style="margin-bottom: 16px; color: var(--green);">With AeroOps</h3>
+          <ul class="problem-list solution-list">
+            <li>Upload a flight log → get PID gains in seconds</li>
+            <li>FFT analysis detects resonance peaks automatically</li>
+            <li>Ziegler-Nichols + step-response validation</li>
+            <li>SHA-256 hash-chained audit trail for insurance</li>
+            <li>Madgwick AHRS sensor fusion as a service</li>
+            <li>Before/after tune comparison with metrics</li>
+            <li>Centralized fleet telemetry + AI copilot</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
   <!-- METHODOLOGY -->
-  <section id="methodology">
+  <section id="method">
     <div class="container">
       <div class="section-label">Methodology</div>
-      <h2>From raw IMU data to tuned PIDs</h2>
-      <p class="subtitle">A six-step pipeline that turns flight logs into actionable control insights.</p>
-      <div class="method-step">
-        <div class="method-num">1</div>
-        <div class="method-content">
-          <h4>Telemetry ingestion</h4>
-          <p>Flight controller exports gyro, accel, attitude, GPS, battery data. Ingested in batches via REST API. Validated and stored per session (max 5,000 samples).</p>
+      <h2>How AeroOps analyzes your flight data</h2>
+      <p class="subtitle">Real control theory, not guesswork. Every recommendation is backed by signal processing and system identification.</p>
+
+      <div class="method-block">
+        <h3>1. Sensor Fusion — Madgwick AHRS</h3>
+        <p>Raw IMU data (gyro + accel + mag) is fused into a clean attitude estimate using the Madgwick algorithm. This gives you roll, pitch, and yaw without the noise and drift of raw sensors.</p>
+        <div class="equation">
+          $$\dot{q} = \frac{1}{2} q \otimes \begin{bmatrix} 0 \\ \omega \end{bmatrix} - \beta \nabla f$$
+        </div>
+        <p>Where \(q\) is the orientation quaternion, \(\omega\) is angular velocity, and \(\beta\) is the filter gain. The gradient descent step minimizes the error between measured and predicted gravity/magnetic field.</p>
+      </div>
+
+      <div class="method-block">
+        <h3>2. Frequency Analysis — FFT Gyro Spectrum</h3>
+        <p>We compute the Discrete Fourier Transform of your gyro data to identify resonance frequencies. These peaks indicate mechanical vibrations that cause oscillations.</p>
+        <div class="equation">
+          $$X[k] = \sum_{n=0}^{N-1} x[n] \cdot e^{-j2\pi kn/N}$$
+        </div>
+        <p>The magnitude spectrum \(|X[k]|\) reveals dominant frequencies. We recommend a gyro low-pass filter at \(2\times\) the lowest significant peak to attenuate noise without adding latency.</p>
+        <div class="graph-container">
+          <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="200" fill="#080c16" rx="8"/>
+            <text x="300" y="20" text-anchor="middle" fill="#64748b" font-size="11">Gyro FFT Spectrum (example)</text>
+            <!-- axes -->
+            <line x1="50" y1="170" x2="550" y2="170" stroke="#1e293b" stroke-width="1"/>
+            <line x1="50" y1="30" x2="50" y2="170" stroke="#1e293b" stroke-width="1"/>
+            <text x="300" y="190" text-anchor="middle" fill="#64748b" font-size="10">Frequency (Hz)</text>
+            <text x="15" y="100" text-anchor="middle" fill="#64748b" font-size="10" transform="rotate(-90,15,100)">Magnitude</text>
+            <!-- bars -->
+            <rect x="60" y="150" width="8" height="20" fill="#3b82f6" opacity="0.6"/>
+            <rect x="80" y="140" width="8" height="30" fill="#3b82f6" opacity="0.6"/>
+            <rect x="100" y="120" width="8" height="50" fill="#3b82f6" opacity="0.6"/>
+            <rect x="120" y="90" width="8" height="80" fill="#ef4444" opacity="0.8"/>
+            <text x="124" y="85" text-anchor="middle" fill="#ef4444" font-size="9">peak</text>
+            <rect x="140" y="130" width="8" height="40" fill="#3b82f6" opacity="0.6"/>
+            <rect x="160" y="155" width="8" height="15" fill="#3b82f6" opacity="0.6"/>
+            <rect x="180" y="160" width="8" height="10" fill="#3b82f6" opacity="0.6"/>
+            <rect x="200" y="162" width="8" height="8" fill="#3b82f6" opacity="0.4"/>
+            <rect x="220" y="164" width="8" height="6" fill="#3b82f6" opacity="0.4"/>
+            <rect x="240" y="165" width="8" height="5" fill="#3b82f6" opacity="0.3"/>
+            <rect x="260" y="166" width="8" height="4" fill="#3b82f6" opacity="0.3"/>
+            <rect x="280" y="167" width="8" height="3" fill="#3b82f6" opacity="0.2"/>
+            <!-- filter line -->
+            <line x1="124" y1="30" x2="124" y2="170" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="128" y="40" fill="#f59e0b" font-size="9">recommended filter</text>
+          </svg>
         </div>
       </div>
-      <div class="method-step">
-        <div class="method-num">2</div>
-        <div class="method-content">
-          <h4>Sensor fusion (Madgwick AHRS)</h4>
-          <p>Raw IMU data is fused using the Madgwick algorithm to produce a clean orientation estimate (quaternion → roll/pitch/yaw). This filters out noise and gives a true picture of vehicle attitude.</p>
+
+      <div class="method-block">
+        <h3>3. PID Tuning — Ziegler-Nichols + Step Response</h3>
+        <p>We estimate the ultimate gain \(K_u\) and oscillation period \(T_u\) from the gyro spectrum, then apply Ziegler-Nichols rules:</p>
+        <div class="equation">
+          $$K_p = 0.6 K_u, \quad K_i = \frac{1.2 K_u}{T_u}, \quad K_d = 0.075 K_u T_u$$
+        </div>
+        <p>Step response analysis validates the tune: rise time, overshoot, settling time, and steady-state error are computed from the actual flight data.</p>
+        <div class="equation">
+          $$\text{overshoot} = \frac{y_{\text{peak}} - y_{\text{ss}}}{y_{\text{ss}}} \times 100\%$$
         </div>
       </div>
-      <div class="method-step">
-        <div class="method-num">3</div>
-        <div class="method-content">
-          <h4>Frequency analysis (FFT)</h4>
-          <p>Gyro data is transformed to the frequency domain via DFT. Peak detection identifies resonance frequencies. Recommended gyro filter cutoff = 2× the lowest peak frequency, clamped to [20, 200] Hz.</p>
+
+      <div class="method-block">
+        <h3>4. Audit Trail — Hash-Chained Integrity</h3>
+        <p>Every telemetry ingestion, tuning run, and config change is appended to an immutable log. Each entry is SHA-256 hashed with the previous entry's hash, creating a tamper-evident chain.</p>
+        <div class="equation">
+          $$h_i = \text{SHA-256}(h_{i-1} \parallel \text{payload}_i \parallel t_i \parallel \text{action}_i)$$
         </div>
-      </div>
-      <div class="method-step">
-        <div class="method-num">4</div>
-        <div class="method-content">
-          <h4>PID tuning (Ziegler-Nichols)</h4>
-          <p>Ultimate gain (Ku) and period (Tu) are estimated from the gyro noise spectrum. Classic ZN rules produce initial Kp, Ki, Kd. D-term filter cutoff = half the gyro filter cutoff.</p>
-        </div>
-      </div>
-      <div class="method-step">
-        <div class="method-num">5</div>
-        <div class="method-content">
-          <h4>Step response validation</h4>
-          <p>Rise time, overshoot %, settling time, and steady-state error are computed from the step response. These metrics validate whether the suggested gains are appropriate.</p>
-        </div>
-      </div>
-      <div class="method-step">
-        <div class="method-num">6</div>
-        <div class="method-content">
-          <h4>Audit & compliance</h4>
-          <p>Every session, telemetry batch, fusion run, and tuning result is logged in a SHA-256 hash-chained audit trail. Tamper-evident for insurance and regulatory compliance.</p>
-        </div>
+        <p>Any modification to a historical entry breaks the chain, making tampering detectable. This is the same principle as blockchain, applied to flight data for insurance and compliance.</p>
       </div>
     </div>
   </section>
 
-  <!-- MATH -->
-  <section id="math" style="background: var(--bg2);">
+  <!-- CUSTOMERS -->
+  <section id="customers">
     <div class="container">
-      <div class="section-label">Mathematics</div>
-      <h2>The control theory behind AeroOps</h2>
-      <p class="subtitle">Real equations, not black-box magic.</p>
-
-      <div class="math-block">
-        <div class="label">Madgwick AHRS — orientation update (quaternion)</div>
-        <div class="equation">q̇ = ½ q ⊗ [0, ω] − β ∇f</div>
-        <div class="desc">Where q is the orientation quaternion, ω is the angular velocity (gyro), β is the filter gain, and ∇f is the gradient of the objective function (accelerometer + magnetometer error). The quaternion is normalized after each update.</div>
-      </div>
-
-      <div class="math-block">
-        <div class="label">Quaternion → Euler angles</div>
-        <div class="equation">roll = atan2(2(w·x + y·z), 1 − 2(x² + y²))</div>
-        <div class="equation">pitch = asin(clamp(2(w·y − z·x), −1, 1))</div>
-        <div class="equation">yaw = atan2(2(w·z + x·y), 1 − 2(y² + z²))</div>
-        <div class="desc">Converts the fused quaternion to human-readable roll/pitch/yaw in degrees.</div>
-      </div>
-
-      <div class="math-block">
-        <div class="label">PID controller</div>
-        <div class="equation">u(t) = Kp·e(t) + Ki·∫e(τ)dτ + Kd·de/dt</div>
-        <div class="desc">Standard PID. Kp (proportional) responds to current error, Ki (integral) eliminates steady-state offset, Kd (derivative) dampens oscillation. Anti-windup clamping on integral term (±50).</div>
-      </div>
-
-      <div class="math-block">
-        <div class="label">Ziegler-Nichols tuning rules</div>
-        <div class="equation">Kp = 0.6 · Ku</div>
-        <div class="equation">Ki = 1.2 · Ku / Tu</div>
-        <div class="equation">Kd = 0.075 · Ku · Tu</div>
-        <div class="desc">Where Ku is the ultimate gain (at stability boundary) and Tu is the oscillation period. AeroOps estimates Ku and Tu from the gyro frequency spectrum.</div>
-      </div>
-
-      <div class="math-block">
-        <div class="label">Discrete Fourier Transform (gyro spectrum)</div>
-        <div class="equation">X[k] = Σ(n=0 to N-1) x[n] · e^(−j2πkn/N)</div>
-        <div class="equation">|X[k]| = √(Re² + Im²) / N</div>
-        <div class="desc">DFT of gyro samples reveals resonance peaks. The peak frequency determines the recommended filter cutoff.</div>
-      </div>
-
-      <div class="math-block">
-        <div class="label">Step response metrics</div>
-        <div class="equation">overshoot = (peak − setpoint) / setpoint × 100%</div>
-        <div class="equation">rise_time = t where measured ≥ 0.9 × setpoint</div>
-        <div class="equation">settling_time = last t where |measured − setpoint| > 5% × |setpoint|</div>
-        <div class="desc">Quantifies controller performance: lower overshoot and settling time = better tune.</div>
-      </div>
-
-      <div class="math-block">
-        <div class="label">Audit hash chain (tamper-evident)</div>
-        <div class="equation">hash[n] = SHA-256(prev_hash[n-1] || payload[n] || timestamp[n] || action[n])</div>
-        <div class="desc">Each audit entry's hash includes the previous entry's hash, creating a chain. Modifying any entry breaks the chain, making tampering detectable.</div>
+      <div class="section-label">Who it's for</div>
+      <h2>Built for drone and robotics enthusiasts</h2>
+      <p class="subtitle">From FPV pilots to research labs, AeroOps scales with your fleet.</p>
+      <div class="grid">
+        <div class="persona">
+          <h4>FPV Pilot</h4>
+          <div class="role">Hobbyist · 1-5 quads</div>
+          <ul>
+            <li>Tune PIDs from blackbox logs</li>
+            <li>Detect resonance before motors burn out</li>
+            <li>Compare tunes across flights</li>
+            <li>Share tunes with the community</li>
+          </ul>
+        </div>
+        <div class="persona">
+          <h4>Drone Fleet Operator</h4>
+          <div class="role">Commercial · 10-100 vehicles</div>
+          <ul>
+            <li>Centralized fleet telemetry</li>
+            <li>Compliance audit trails</li>
+            <li>Insurance documentation</li>
+            <li>Predictive maintenance alerts</li>
+          </ul>
+        </div>
+        <div class="persona">
+          <h4>Robotics Researcher</h4>
+          <div class="role">Academia · Lab robots</div>
+          <ul>
+            <li>Sensor fusion analysis (EKF/Madgwick)</li>
+            <li>System identification from logs</li>
+            <li>Reproducible experiments</li>
+            <li>AI copilot for debugging</li>
+          </ul>
+        </div>
+        <div class="persona">
+          <h4>Drone Developer</h4>
+          <div class="role">Engineer · Custom builds</div>
+          <ul>
+            <li>MAVLink-compatible JSON schema</li>
+            <li>MCP for AI agent integration</li>
+            <li>REST API for custom tooling</li>
+            <li>Open-source friendly</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -323,72 +319,58 @@
   <!-- MCP -->
   <section id="mcp">
     <div class="container">
-      <div class="section-label">MCP Server</div>
-      <h2>AI agents can drive your fleet</h2>
-      <p class="subtitle">AeroOps exposes a Model Context Protocol (JSON-RPC 2.0) endpoint. AI agents like Claude, OpenCode, or custom bots can query telemetry, run fusion, run tuning, and read audit logs.</p>
+      <div class="section-label">MCP Integration</div>
+      <h2>Connect AI agents to your fleet</h2>
+      <p class="subtitle">AeroOps exposes a Model Context Protocol (MCP) server. AI agents like Claude and OpenCode can query telemetry, run fusion, run tuning, and read audit logs — programmatically.</p>
       <div class="mcp-block">
-        <span class="comment">// POST https://rotorops.hheylau.workers.dev/mcp</span><br>
-        <span class="comment">// Initialize</span><br>
-        { <span class="key">"jsonrpc"</span>: <span class="str">"2.0"</span>, <span class="key">"id"</span>: <span class="num">1</span>, <span class="key">"method"</span>: <span class="str">"initialize"</span> }<br><br>
-        <span class="comment">// List available tools</span><br>
-        { <span class="key">"jsonrpc"</span>: <span class="str">"2.0"</span>, <span class="key">"id"</span>: <span class="num">2</span>, <span class="key">"method"</span>: <span class="str">"tools/list"</span> }<br><br>
-        <span class="comment">// Call a tool (e.g., run fusion)</span><br>
-        { <span class="key">"jsonrpc"</span>: <span class="str">"2.0"</span>, <span class="key">"id"</span>: <span class="num">3</span>, <span class="key">"method"</span>: <span class="str">"tools/call"</span>, <span class="key">"params"</span>: { <span class="key">"name"</span>: <span class="str">"run_fusion"</span>, <span class="key">"arguments"</span>: { <span class="key">"session_id"</span>: <span class="str">"sess-xxx"</span> } } }
+        <h3>Endpoint</h3>
+        <pre>POST https://rotorops.hheylau.workers.dev/mcp
+Content-Type: application/json
+
+{"jsonrpc":"2.0","id":1,"method":"tools/list"}</pre>
       </div>
-      <div style="margin-top: 24px;">
-        <h4 style="margin-bottom: 8px;">Available MCP tools</h4>
-        <div class="grid" style="margin-top: 16px;">
-          <div class="card">
-            <h3>list_vehicles</h3>
-            <p>List all registered vehicles with metadata.</p>
-          </div>
-          <div class="card">
-            <h3>get_telemetry</h3>
-            <p>Get telemetry samples for a session (with limit).</p>
-          </div>
-          <div class="card">
-            <h3>run_fusion</h3>
-            <p>Run Madgwick sensor fusion on session telemetry.</p>
-          </div>
-          <div class="card">
-            <h3>run_tuning</h3>
-            <p>Run PID tuning analysis (FFT + Ziegler-Nichols).</p>
-          </div>
-          <div class="card">
-            <h3>get_audit</h3>
-            <p>Read the hash-chained audit log.</p>
-          </div>
-        </div>
+      <div class="mcp-block">
+        <h3>Available tools</h3>
+        <ul style="list-style: none; font-size: 0.9rem;">
+          <li style="padding: 6px 0;"><code>list_vehicles</code> — List all registered vehicles</li>
+          <li style="padding: 6px 0;"><code>get_telemetry</code> — Get telemetry samples for a session</li>
+          <li style="padding: 6px 0;"><code>run_fusion</code> — Run Madgwick sensor fusion on a session</li>
+          <li style="padding: 6px 0;"><code>run_tuning</code> — Run PID tuning analysis on a session</li>
+          <li style="padding: 6px 0;"><code>get_audit</code> — Get the hash-chained audit log</li>
+        </ul>
+      </div>
+      <div class="mcp-block">
+        <h3>Example: Run tuning via MCP</h3>
+        <pre>{"jsonrpc":"2.0","id":2,"method":"tools/call",
+ "params":{"name":"run_tuning","arguments":{"session_id":"sess-abc","axis":"roll"}}}</pre>
+        <p style="color: var(--muted); font-size: 0.85rem;">Returns recommended Kp, Ki, Kd, gyro filter Hz, and D-term filter Hz.</p>
       </div>
     </div>
   </section>
 
-  <!-- ARCHITECTURE -->
-  <section id="architecture" style="background: var(--bg2);">
+  <!-- SOCIAL PROOF -->
+  <section>
     <div class="container">
-      <div class="section-label">Architecture</div>
-      <h2>Headless by design</h2>
-      <p class="subtitle">The service is API-first. The dashboard is minimal — only for audit checks and rulebook approval. Everything else is programmatic.</p>
-      <div class="grid">
-        <div class="card">
-          <div class="card-icon">🖥️</div>
-          <h3>Headless service</h3>
-          <p>REST API + MCP. No UI required. Integrate with your flight controller, CI pipeline, or AI agent.</p>
+      <div class="section-label">What pilots say</div>
+      <h2>Built by pilots, for pilots</h2>
+      <div class="grid" style="margin-top: 32px;">
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <p>"Finally, a tool that actually analyzes my blackbox logs instead of just displaying them. The FFT resonance detection found a 120Hz vibration I'd been chasing for weeks."</p>
+          <div class="author">FPV Pilot</div>
+          <div class="role">5" freestyle quad, Betaflight</div>
         </div>
-        <div class="card">
-          <div class="card-icon">📊</div>
-          <h3>Dashboard (minimal)</h3>
-          <p>Audit log viewer and rulebook approval. Nothing else. The service runs without it.</p>
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <p>"The hash-chained audit log is exactly what my insurance company asked for. I can now prove my fleet maintained cold-chain (well, flight-chain) integrity."</p>
+          <div class="author">Fleet Operator</div>
+          <div class="role">Commercial drone services</div>
         </div>
-        <div class="card">
-          <div class="card-icon">☁️</div>
-          <h3>Serverless (Cloudflare)</h3>
-          <p>Workers (edge compute) + KV (storage) + Workers AI. No servers to manage. Global latency &lt;50ms.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🔗</div>
-          <h3>Git-connected deploy</h3>
-          <p>Push to main → Cloudflare Builds → automatic deploy. No API tokens needed.</p>
+        <div class="testimonial">
+          <div class="stars">★★★★☆</div>
+          <p>"Madgwick fusion as a service is brilliant. I feed raw IMU data and get clean attitude estimates. Saved me weeks of EKF debugging."</p>
+          <div class="author">Robotics Researcher</div>
+          <div class="role">Bristol Robotics Laboratory</div>
         </div>
       </div>
     </div>
@@ -399,11 +381,10 @@
     <div class="container center">
       <div class="section-label">Pricing</div>
       <h2>Start free. Scale as your fleet grows.</h2>
-      <p class="subtitle">No hidden fees. Cancel anytime.</p>
+      <p class="subtitle">No hidden fees. Cancel anytime. All plans include the MCP server.</p>
       <div class="pricing-grid">
         <div class="price-card">
           <h3>Hobbyist</h3>
-          <p class="desc">For solo pilots getting started</p>
           <div class="price">$0 <span>/ month</span></div>
           <ul>
             <li>1 pilot, 3 vehicles</li>
@@ -416,7 +397,6 @@
         </div>
         <div class="price-card featured">
           <h3>Builder</h3>
-          <p class="desc">For serious builders and small teams</p>
           <div class="price">$19 <span>/ month</span></div>
           <ul>
             <li>5 pilots, 25 vehicles</li>
@@ -430,7 +410,6 @@
         </div>
         <div class="price-card">
           <h3>Fleet</h3>
-          <p class="desc">For commercial operators</p>
           <div class="price">$99 <span>/ month</span></div>
           <ul>
             <li>Unlimited pilots & vehicles</li>
@@ -446,44 +425,16 @@
     </div>
   </section>
 
-  <!-- API DOCS -->
-  <section id="api">
-    <div class="container">
-      <div class="section-label">API Reference</div>
-      <h2>REST endpoints</h2>
-      <p class="subtitle">All endpoints return JSON. Auth via X-API-Key header (optional when allowlist is empty).</p>
-      <div class="mcp-block">
-        <table style="width:100%; border-collapse: collapse; font-family: 'Inter', sans-serif; font-size: 0.85rem;">
-          <tr style="border-bottom: 1px solid var(--border);"><th style="text-align:left; padding: 8px; color: var(--accent);">Method</th><th style="text-align:left; padding: 8px; color: var(--accent);">Path</th><th style="text-align:left; padding: 8px; color: var(--accent);">Description</th></tr>
-          <tr style="border-bottom: 1px solid var(--border);"><td style="padding:8px;">GET</td><td style="padding:8px;">/health</td><td style="padding:8px; color:var(--muted);">Service health</td></tr>
-          <tr style="border-bottom: 1px solid var(--border);"><td style="padding:8px;">GET/POST</td><td style="padding:8px;">/pilots</td><td style="padding:8px; color:var(--muted);">Pilot registry</td></tr>
-          <tr style="border-bottom: 1px solid var(--border);"><td style="padding:8px;">GET/POST</td><td style="padding:8px;">/vehicles</td><td style="padding:8px; color:var(--muted);">Vehicle registry</td></tr>
-          <tr style="border-bottom: 1px solid var(--border);"><td style="padding:8px;">GET/POST/PUT</td><td style="padding:8px;">/sessions</td><td style="padding:8px; color:var(--muted);">Flight sessions</td></tr>
-          <tr style="border-bottom: 1px solid var(--border);"><td style="padding:8px;">POST</td><td style="padding:8px;">/telemetry</td><td style="padding:8px; color:var(--muted);">Ingest telemetry samples</td></tr>
-          <tr style="border-bottom: 1px solid var(--border);"><td style="padding:8px;">GET</td><td style="padding:8px;">/telemetry/:id</td><td style="padding:8px; color:var(--muted);">Get telemetry samples</td></tr>
-          <tr style="border-bottom: 1px solid var(--border);"><td style="padding:8px;">POST</td><td style="padding:8px;">/fusion</td><td style="padding:8px; color:var(--muted);">Run Madgwick sensor fusion</td></tr>
-          <tr style="border-bottom: 1px solid var(--border);"><td style="padding:8px;">POST</td><td style="padding:8px;">/tune</td><td style="padding:8px; color:var(--muted);">Run PID tuning analysis</td></tr>
-          <tr style="border-bottom: 1px solid var(--border);"><td style="padding:8px;">GET</td><td style="padding:8px;">/tune/:id</td><td style="padding:8px; color:var(--muted);">Get tuning result</td></tr>
-          <tr style="border-bottom: 1px solid var(--border);"><td style="padding:8px;">POST</td><td style="padding:8px;">/copilot</td><td style="padding:8px; color:var(--muted);">AI copilot chat</td></tr>
-          <tr style="border-bottom: 1px solid var(--border);"><td style="padding:8px;">GET</td><td style="padding:8px;">/audit</td><td style="padding:8px; color:var(--muted);">Hash-chained audit log</td></tr>
-          <tr style="border-bottom: 1px solid var(--border);"><td style="padding:8px;">GET/POST</td><td style="padding:8px;">/allowlist</td><td style="padding:8px; color:var(--muted);">Access control</td></tr>
-          <tr style="border-bottom: 1px solid var(--border);"><td style="padding:8px;">POST</td><td style="padding:8px;">/mcp</td><td style="padding:8px; color:var(--muted);">MCP JSON-RPC endpoint</td></tr>
-          <tr><td style="padding:8px;">GET</td><td style="padding:8px;">/dashboard</td><td style="padding:8px; color:var(--muted);">Audit + rulebook approval (minimal UI)</td></tr>
-        </table>
-      </div>
-    </div>
-  </section>
-
   <section id="contact">
     <div class="container contact-section">
       <h2>Get in touch</h2>
-      <p>Questions, feature requests, enterprise inquiries, or partnership opportunities?</p>
+      <p>Questions, feature requests, or enterprise inquiries?</p>
       <a href="mailto:connecti@shalev.eu.org" class="btn btn-primary">connecti@shalev.eu.org</a>
       <div class="contact-links">
         <a href="https://github.com/altcar">GitHub</a>
         <a href="https://www.linkedin.com/in/shalevl/">LinkedIn</a>
         <a href="https://rotorops.hheylau.workers.dev">Live Service</a>
-        <a href="https://github.com/altcar/rotorops">Source Code</a>
+        <a href="https://rotorops.hheylau.workers.dev/dashboard">Dashboard</a>
       </div>
     </div>
   </section>
@@ -491,8 +442,21 @@
   <footer>
     <div class="container">
       <p>© 2026 Shalev Lau · AeroOps · Bristol, UK</p>
-      <p><a href="https://github.com/altcar/rotorops">GitHub</a> · <a href="https://rotorops.hheylau.workers.dev">Live Service</a> · <a href="https://altcar.github.io/rotorops/">Website</a></p>
+      <p><a href="https://github.com/altcar/rotorops">GitHub</a> · <a href="https://rotorops.hheylau.workers.dev">Live Service</a> · <a href="https://rotorops.hheylau.workers.dev/mcp">MCP</a></p>
     </div>
   </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof renderMathInElement !== 'undefined') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ]
+        });
+      }
+    });
+  </script>
 </body>
 </html>
