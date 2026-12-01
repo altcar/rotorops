@@ -7,6 +7,7 @@
   <meta name="description" content="Cloud backend gateway for drone and robotics fleets. Telemetry ingestion, Madgwick sensor fusion, PID auto-tuning, AI copilot, tamper-evident audit.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
@@ -137,6 +138,7 @@
         <a href="#customers">Customers</a>
         <a href="#mcp">MCP</a>
         <a href="#pricing">Pricing</a>
+        <a href="./docs/">Docs</a>
         <a href="https://rotorops.hheylau.workers.dev/dashboard" class="nav-cta">Dashboard</a>
       </div>
     </div>
@@ -153,6 +155,18 @@
       </div>
     </div>
   </hero>
+
+  <!-- 3D VISUALIZATION -->
+  <section id="viz" style="padding:60px 0;">
+    <div class="container">
+      <div class="method-block" style="position:relative;overflow:hidden;padding:0;">
+        <canvas id="droneCanvas" style="width:100%;height:420px;display:block;"></canvas>
+        <div style="position:absolute;bottom:16px;left:20px;color:var(--muted);font-size:0.8rem;">
+          Live 3D attitude visualisation — drag to rotate
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- PROBLEM -->
   <section id="problem">
@@ -523,6 +537,104 @@ Content-Type: application/json
   </footer>
 
   <script>
+    // Three.js drone visualisation
+    (function initDrone() {
+      if (typeof THREE === 'undefined') return;
+      const canvas = document.getElementById('droneCanvas');
+      if (!canvas) return;
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(50, canvas.clientWidth / 420, 0.1, 100);
+      camera.position.set(3.2, 2.4, 4.2);
+      camera.lookAt(0, 0, 0);
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(window.devicePixelRatio);
+      renderer.setSize(canvas.clientWidth, 420, false);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+      const dir = new THREE.DirectionalLight(0xffffff, 1.1);
+      dir.position.set(5, 8, 6);
+      scene.add(dir);
+      const accent = new THREE.DirectionalLight(0x3b82f6, 0.6);
+      accent.position.set(-5, -2, -4);
+      scene.add(accent);
+
+      const drone = new THREE.Group();
+      const bodyMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.5, roughness: 0.4 });
+      const accentMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, metalness: 0.3, roughness: 0.5, emissive: 0x1e3a8a, emissiveIntensity: 0.4 });
+      const propMat = new THREE.MeshStandardMaterial({ color: 0x06b6d4, metalness: 0.2, roughness: 0.6, transparent: true, opacity: 0.85 });
+
+      const body = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.25, 0.8), bodyMat);
+      drone.add(body);
+      const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 12), accentMat);
+      canopy.scale.set(1, 0.55, 0.9);
+      canopy.position.y = 0.18;
+      drone.add(canopy);
+
+      const arms = [[1,1],[1,-1],[-1,1],[-1,-1]];
+      const props = [];
+      arms.forEach(([sx, sz]) => {
+        const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.9, 8), bodyMat);
+        arm.rotation.z = Math.PI / 2;
+        arm.rotation.y = Math.atan2(sx, sz);
+        arm.position.set(sx * 0.55, 0, sz * 0.4);
+        drone.add(arm);
+        const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.12, 12), accentMat);
+        hub.position.set(sx * 1.0, 0.05, sz * 0.72);
+        drone.add(hub);
+        const prop = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.02, 0.1), propMat);
+        prop.position.set(sx * 1.0, 0.12, sz * 0.72);
+        drone.add(prop);
+        props.push({ mesh: prop, dir: sx * sz > 0 ? 1 : -1 });
+      });
+      scene.add(drone);
+
+      // ground grid
+      const grid = new THREE.GridHelper(12, 24, 0x1e293b, 0x1e293b);
+      grid.position.y = -1.4;
+      scene.add(grid);
+
+      // particles
+      const pGeo = new THREE.BufferGeometry();
+      const pCount = 200;
+      const positions = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount * 3; i += 3) {
+        positions[i] = (Math.random() - 0.5) * 12;
+        positions[i+1] = (Math.random() - 0.5) * 8;
+        positions[i+2] = (Math.random() - 0.5) * 12;
+      }
+      pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0x3b82f6, size: 0.03, transparent: true, opacity: 0.5 }));
+      scene.add(particles);
+
+      let mx = 0, my = 0, dragging = false;
+      canvas.addEventListener('mousedown', () => dragging = true);
+      window.addEventListener('mouseup', () => dragging = false);
+      window.addEventListener('mousemove', e => {
+        const rect = canvas.getBoundingClientRect();
+        mx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        my = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      });
+
+      let t = 0;
+      function animate() {
+        requestAnimationFrame(animate);
+        t += 0.016;
+        drone.rotation.y += 0.004;
+        drone.rotation.x = Math.sin(t * 0.7) * 0.12 + my * 0.25;
+        drone.rotation.z = Math.cos(t * 0.9) * 0.1 + mx * 0.25;
+        drone.position.y = Math.sin(t * 1.2) * 0.15;
+        props.forEach(p => { p.mesh.rotation.y += 0.6 * p.dir; });
+        particles.rotation.y += 0.0005;
+        renderer.render(scene, camera);
+      }
+      animate();
+      window.addEventListener('resize', () => {
+        const w = canvas.clientWidth;
+        renderer.setSize(w, 420, false);
+        camera.aspect = w / 420;
+        camera.updateProjectionMatrix();
+      });
+    })();
+
     async function runDemo() {
       const out = document.getElementById('demoOut');
       const box = document.getElementById('demoResult');

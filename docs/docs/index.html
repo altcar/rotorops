@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AeroOps Documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#080c16; --card:#111827; --border:#1e293b; --accent:#3b82f6; --accent2:#06b6d4; --text:#e2e8f0; --muted:#64748b; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+  nav { padding: 20px 0; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(8,12,22,0.9); backdrop-filter: blur(12px); z-index: 10; }
+  nav .c { max-width: 1100px; margin: 0 auto; padding: 0 32px; display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-weight: 700; color: var(--accent); }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 24px; font-size: 0.9rem; }
+  nav a:hover { color: var(--text); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: 220px 1fr; gap: 40px; }
+  .sidebar { position: sticky; top: 80px; height: fit-content; padding: 32px 0; }
+  .sidebar a { display: block; color: var(--muted); text-decoration: none; padding: 6px 0; font-size: 0.9rem; }
+  .sidebar a:hover { color: var(--accent); }
+  .sidebar .group { color: var(--text); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; margin: 20px 0 8px; }
+  main { padding: 48px 0; min-width: 0; }
+  h1 { font-size: 2.4rem; font-weight: 700; margin-bottom: 16px; letter-spacing: -0.02em; }
+  h2 { font-size: 1.6rem; font-weight: 600; margin: 48px 0 12px; padding-top: 24px; border-top: 1px solid var(--border); }
+  h3 { font-size: 1.15rem; font-weight: 600; margin: 24px 0 8px; color: var(--accent); }
+  p { color: #cbd5e1; margin-bottom: 12px; }
+  ul, ol { color: #cbd5e1; margin: 12px 0 16px 24px; }
+  li { margin-bottom: 6px; }
+  code { font-family: 'JetBrains Mono', monospace; background: var(--card); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: var(--accent2); }
+  pre { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; overflow-x: auto; margin: 16px 0; }
+  pre code { background: none; padding: 0; color: var(--text); font-size: 0.82rem; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .note { background: rgba(59,130,246,0.08); border-left: 3px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin: 16px 0; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem; font-weight: 600; background: rgba(59,130,246,0.12); color: var(--accent); }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } .sidebar { display: none; } }
+</style>
+</head>
+<body>
+<nav><div class="c"><div class="logo">AeroOps</div><div><a href="../">Home</a><a href="../#pricing">Pricing</a><a href="https://rotorops.hheylau.workers.dev/dashboard">Dashboard</a><a href="https://github.com/altcar/rotorops">GitHub</a></div></div></nav>
+
+<div class="wrap">
+  <aside class="sidebar">
+    <div class="group">Getting started</div>
+    <a href="#overview">Overview</a>
+    <a href="#quickstart">Quickstart</a>
+    <a href="#auth">Authentication</a>
+    <div class="group">API</div>
+    <a href="#api">REST endpoints</a>
+    <a href="#telemetry">Telemetry schema</a>
+    <a href="#errors">Errors</a>
+    <div class="group">Analysis</div>
+    <a href="#fusion">Sensor fusion</a>
+    <a href="#tuning">PID tuning</a>
+    <div class="group">Integrations</div>
+    <a href="#mcp">MCP server</a>
+    <a href="#docker">Docker</a>
+    <a href="#deploy">Deployment</a>
+    <div class="group">Operations</div>
+    <a href="#audit">Audit log</a>
+    <a href="#allowlist">Allowlist</a>
+  </aside>
+
+  <main>
+    <h1>AeroOps Documentation</h1>
+    <p>The flight operations gateway for drone and robotics fleets. Ingest telemetry, run sensor fusion, auto-tune PIDs, and keep a tamper-evident audit trail.</p>
+
+    <h2 id="overview">Overview</h2>
+    <p>AeroOps is a headless, API-first service built on Cloudflare Workers. It has four core capabilities:</p>
+    <ul>
+      <li><strong>Telemetry ingestion</strong> — store per-flight IMU, GPS, battery, and motor data.</li>
+      <li><strong>Sensor fusion</strong> — Madgwick AHRS to produce clean roll/pitch/yaw estimates.</li>
+      <li><strong>PID tuning</strong> — FFT resonance detection + Ziegler-Nichols gain suggestions.</li>
+      <li><strong>Audit</strong> — SHA-256 hash-chained, tamper-evident log for compliance.</li>
+    </ul>
+    <div class="note">The dashboard at <a href="https://rotorops.hheylau.workers.dev/dashboard">/dashboard</a> is minimal by design — it is only for audit checks and rulebook approval. Everything else is programmatic.</div>
+
+    <h2 id="quickstart">Quickstart</h2>
+    <p>Seed a demo flight and inspect the results:</p>
+    <pre><code>curl -X POST https://rotorops.hheylau.workers.dev/demo</code></pre>
+    <p>Or walk the full flow:</p>
+    <pre><code># 1. Register a pilot
+curl -X POST https://rotorops.hheylau.workers.dev/pilots \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Alice"}'
+
+# 2. Register a vehicle (use the returned pilot id)
+curl -X POST https://rotorops.hheylau.workers.dev/vehicles \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Quad-1","frame_type":"quad_x","pilot_id":"pilot-xxxx"}'
+
+# 3. Start a session
+curl -X POST https://rotorops.hheylau.workers.dev/sessions \
+  -H "Content-Type: application/json" \
+  -d '{"vehicle_id":"veh-xxxx"}'
+
+# 4. Send telemetry
+curl -X POST https://rotorops.hheylau.workers.dev/telemetry \
+  -H "Content-Type: application/json" \
+  -d '{"session_id":"sess-xxxx","samples":[{"ts":0,"roll":0,"gx":1.2,...}]}'
+
+# 5. Run fusion and tuning
+curl -X POST https://rotorops.hheylau.workers.dev/fusion \
+  -H "Content-Type: application/json" -d '{"session_id":"sess-xxxx"}'
+curl -X POST https://rotorops.hheylau.workers.dev/tune \
+  -H "Content-Type: application/json" -d '{"session_id":"sess-xxxx","axis":"roll"}'</code></pre>
+
+    <h2 id="auth">Authentication</h2>
+    <p>Auth is optional. If the allowlist is empty, all requests are accepted. To restrict access, set an allowlist of API keys:</p>
+    <pre><code>curl -X POST https://rotorops.hheylau.workers.dev/allowlist \
+  -H "Content-Type: application/json" \
+  -d '{"keys":["my-secret-key"]}'</code></pre>
+    <p>Then send <code>X-API-Key: my-secret-key</code> on every write request.</p>
+
+    <h2 id="api">REST endpoints</h2>
+    <table>
+      <thead><tr><th>Method</th><th>Path</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge">GET</span></td><td><code>/health</code></td><td>Service health</td></tr>
+        <tr><td><span class="badge">GET</span> <span class="badge">POST</span></td><td><code>/pilots</code></td><td>List / create pilots</td></tr>
+        <tr><td><span class="badge">GET</span> <span class="badge">POST</span></td><td><code>/vehicles</code></td><td>List / create vehicles</td></tr>
+        <tr><td><span class="badge">GET</span></td><td><code>/vehicles/:id</code></td><td>Get one vehicle</td></tr>
+        <tr><td><span class="badge">GET</span> <span class="badge">POST</span></td><td><code>/sessions</code></td><td>List / create sessions</td></tr>
+        <tr><td><span class="badge">GET</span> <span class="badge">PUT</span></td><td><code>/sessions/:id</code></td><td>Get / update a session</td></tr>
+        <tr><td><span class="badge">POST</span></td><td><code>/telemetry</code></td><td>Ingest samples (batch)</td></tr>
+        <tr><td><span class="badge">GET</span></td><td><code>/telemetry/:id</code></td><td>Read samples (limit query)</td></tr>
+        <tr><td><span class="badge">POST</span></td><td><code>/fusion</code></td><td>Run Madgwick fusion</td></tr>
+        <tr><td><span class="badge">POST</span></td><td><code>/tune</code></td><td>Run PID tuning</td></tr>
+        <tr><td><span class="badge">GET</span></td><td><code>/tune/:id</code></td><td>Get a tuning run</td></tr>
+        <tr><td><span class="badge">POST</span></td><td><code>/demo</code></td><td>Seed a synthetic demo flight</td></tr>
+        <tr><td><span class="badge">POST</span></td><td><code>/copilot</code></td><td>AI copilot chat</td></tr>
+        <tr><td><span class="badge">GET</span></td><td><code>/audit</code></td><td>Hash-chained audit log</td></tr>
+        <tr><td><span class="badge">GET</span> <span class="badge">POST</span></td><td><code>/allowlist</code></td><td>Access control</td></tr>
+        <tr><td><span class="badge">GET</span></td><td><code>/rulebook</code></td><td>Device rulebook</td></tr>
+        <tr><td><span class="badge">POST</span></td><td><code>/mcp</code></td><td>MCP JSON-RPC</td></tr>
+        <tr><td><span class="badge">GET</span></td><td><code>/dashboard</code></td><td>Audit + rulebook UI</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="telemetry">Telemetry schema</h2>
+    <p>Each sample is a JSON object. Missing numeric fields default to 0.</p>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Unit</th></tr></thead>
+      <tbody>
+        <tr><td><code>ts</code></td><td>number</td><td>ms (epoch)</td></tr>
+        <tr><td><code>roll</code>, <code>pitch</code>, <code>yaw</code></td><td>number</td><td>degrees</td></tr>
+        <tr><td><code>gx</code>, <code>gy</code>, <code>gz</code></td><td>number</td><td>deg/s (gyro)</td></tr>
+        <tr><td><code>ax</code>, <code>ay</code>, <code>az</code></td><td>number</td><td>g (accel)</td></tr>
+        <tr><td><code>alt</code>, <code>lat</code>, <code>lon</code></td><td>number</td><td>m / deg</td></tr>
+        <tr><td><code>vbat</code></td><td>number</td><td>V</td></tr>
+        <tr><td><code>rssi</code></td><td>number</td><td>dBm</td></tr>
+        <tr><td><code>m1</code>–<code>m4</code></td><td>number</td><td>µs (motor PWM)</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="fusion">Sensor fusion</h2>
+    <p><code>POST /fusion</code> runs Madgwick AHRS over all samples in a session and returns per-sample roll/pitch/yaw estimates. The filter combines gyro integration with accelerometer correction (gravity reference).</p>
+    <pre><code>curl -X POST https://rotorops.hheylau.workers.dev/fusion \
+  -H "Content-Type: application/json" \
+  -d '{"session_id":"sess-demo"}'
+# → { "method":"madgwick", "samples":200, "estimates":[...] }</code></pre>
+
+    <h2 id="tuning">PID tuning</h2>
+    <p><code>POST /tune</code> performs three steps:</p>
+    <ol>
+      <li><strong>FFT</strong> of the gyro signal to find resonance peaks.</li>
+      <li><strong>Ziegler-Nichols</strong> to compute Kp, Ki, Kd from the estimated ultimate gain and period.</li>
+      <li><strong>Step-response analysis</strong> to report rise time, overshoot, settling time, and steady-state error.</li>
+    </ol>
+    <pre><code>curl -X POST https://rotorops.hheylau.workers.dev/tune \
+  -H "Content-Type: application/json" \
+  -d '{"session_id":"sess-demo","axis":"roll","sample_rate_hz":1000}'
+# → { "tuning": { "recommended": { "pid": { "Kp":..., "Ki":..., "Kd":... },
+#       "gyro_filter_hz":..., "dterm_filter_hz":... } } }</code></pre>
+
+    <h2 id="mcp">MCP server</h2>
+    <p>AeroOps exposes a Model Context Protocol endpoint at <code>POST /mcp</code> (JSON-RPC 2.0). Tools:</p>
+    <ul>
+      <li><code>list_vehicles</code> — list all vehicles</li>
+      <li><code>get_telemetry</code> — telemetry samples for a session</li>
+      <li><code>run_fusion</code> — Madgwick fusion on a session</li>
+      <li><code>run_tuning</code> — PID tuning on a session</li>
+      <li><code>get_audit</code> — audit log entries</li>
+    </ul>
+    <pre><code>{"jsonrpc":"2.0","id":1,"method":"initialize"}
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}
+{"jsonrpc":"2.0","id":3,"method":"tools/call",
+ "params":{"name":"run_tuning","arguments":{"session_id":"sess-demo"}}}</code></pre>
+
+    <h2 id="audit">Audit log</h2>
+    <p>Every write appends an entry to a SHA-256 hash chain:</p>
+    <pre><code>hash[i] = SHA256(prev_hash[i-1] || payload || timestamp || action)</code></pre>
+    <p>Read it at <code>GET /audit?entity=sessions</code>. A broken <code>prev_hash</code> link indicates tampering.</p>
+
+    <h2 id="allowlist">Allowlist</h2>
+    <p><code>GET /allowlist</code> returns the current keys. <code>POST /allowlist</code> replaces them. Empty means open access.</p>
+
+    <h2 id="errors">Errors</h2>
+    <p>Errors return a JSON body with a stable <code>code</code> and message:</p>
+    <pre><code>{ "error": { "code": "VALIDATION", "message": "name required" } }</code></pre>
+    <table>
+      <thead><tr><th>Code</th><th>HTTP</th></tr></thead>
+      <tbody>
+        <tr><td><code>VALIDATION</code></td><td>400</td></tr>
+        <tr><td><code>FORBIDDEN</code></td><td>403</td></tr>
+        <tr><td><code>NOT_FOUND</code></td><td>404</td></tr>
+        <tr><td><code>RATE_LIMITED</code></td><td>429</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="docker">Docker</h2>
+    <p>The repo ships a Dockerfile and a smoke-test suite:</p>
+    <pre><code>docker build -t aeroops-test .
+docker run --rm -e BASE_URL=https://rotorops.hheylau.workers.dev aeroops-test</code></pre>
+
+    <h2 id="deploy">Deployment</h2>
+    <p>Deployment is git-connected via Cloudflare Builds. Push to <code>main</code> with changes in <code>worker/</code> and the Worker deploys automatically — no API tokens needed.</p>
+
+    <h2>Need help?</h2>
+    <p>Email <a href="mailto:connecti@shalev.eu.org" style="color:var(--accent);">connecti@shalev.eu.org</a> or open an issue on <a href="https://github.com/altcar/rotorops" style="color:var(--accent);">GitHub</a>.</p>
+  </main>
+</div>
+</body>
+</html>
