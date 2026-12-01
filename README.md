@@ -1,8 +1,13 @@
 # AeroOps — Flight Operations Gateway for Drone & Robotics Enthusiasts
 
-[![Deploy](https://github.com/altcar/AeroOps/actions/workflows/deploy.yml/badge.svg)](https://github.com/altcar/AeroOps/actions/workflows/deploy.yml)
+[![Deploy](https://github.com/altcar/rotorops/actions/workflows/deploy.yml/badge.svg)](https://github.com/altcar/rotorops/actions/workflows/deploy.yml)
+[![Pages](https://github.com/altcar/rotorops/actions/workflows/pages.yml/badge.svg)](https://github.com/altcar/rotorops/actions/workflows/pages.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
+[![Docker](https://img.shields.io/badge/Docker-ghcr.io-2496ED?logo=docker&logoColor=white)](https://ghcr.io/altcar/rotorops)
+[![MCP](https://img.shields.io/badge/MCP-JSON--RPC-8b5cf6)](https://aeroops.hheylau.workers.dev/mcp)
 
-**Live service:** https://AeroOps.hheylau.workers.dev
+**Live service:** https://aeroops.hheylau.workers.dev
 
 AeroOps is a cloud backend gateway for drone and robotics fleets. It ingests telemetry, runs sensor fusion (Madgwick AHRS), performs PID auto-tuning from flight logs, provides an AI copilot, and maintains a tamper-evident audit trail.
 
@@ -29,6 +34,7 @@ Existing tools are either closed SaaS (FPVTune) or offline CLI (smarttune-cli). 
 - **Storage:** Workers KV (audit, telemetry, config)
 - **AI:** Workers AI (mistral-7b-instruct)
 - **Protocol:** REST + JSON-RPC (MCP)
+- **Deploy:** Cloudflare Builds (git-connected, no API token needed)
 
 ## API endpoints
 
@@ -44,9 +50,10 @@ Existing tools are either closed SaaS (FPVTune) or offline CLI (smarttune-cli). 
 | POST | `/tune` | Run PID tuning analysis |
 | GET | `/tune/:id` | Get tuning result |
 | POST | `/copilot` | AI copilot chat |
-| GET | `/audit` | Audit log (hash-chained) |
+| GET | `/audit` | Hash-chained audit log |
 | GET/POST | `/allowlist` | Access control |
 | POST | `/mcp` | MCP JSON-RPC endpoint |
+| GET | `/dashboard` | Audit + rulebook approval (minimal UI) |
 
 ## Deployment
 
@@ -54,10 +61,25 @@ Existing tools are either closed SaaS (FPVTune) or offline CLI (smarttune-cli). 
 Push to `main` with changes in `worker/` triggers automatic deploy via Cloudflare Builds.
 No API token needed — the build is connected directly to the GitHub repository.
 
+### Docker (alternative)
+```bash
+docker build -t aeroops ./worker
+docker run -p 8787:8787 aeroops
+```
+
 ### Manual
 ```bash
 cd worker
 wrangler deploy
+```
+
+## Docker
+
+A Dockerfile is included for containerized deployment:
+
+```bash
+docker build -t ghcr.io/altcar/aeroops:latest .
+docker push ghcr.io/altcar/aeroops:latest
 ```
 
 ## Hardware
