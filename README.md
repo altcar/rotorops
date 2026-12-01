@@ -50,12 +50,9 @@ Existing tools are either closed SaaS (FPVTune) or offline CLI (smarttune-cli). 
 
 ## Deployment
 
-### Automatic (GitHub Actions)
-Push to `main` with changes in `worker/` triggers automatic deploy via GitHub Actions.
-
-Required secrets:
-- `CLOUDFLARE_API_TOKEN` — Cloudflare API token with Workers edit permission
-- `CLOUDFLARE_ACCOUNT_ID` — your Cloudflare account ID
+### Automatic (Cloudflare Builds — git connected)
+Push to `main` with changes in `worker/` triggers automatic deploy via Cloudflare Builds.
+No API token needed — the build is connected directly to the GitHub repository.
 
 ### Manual
 ```bash

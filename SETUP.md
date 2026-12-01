@@ -5,37 +5,24 @@
 - GitHub account
 - Node.js 18+
 
-## 1. Create a Cloudflare API Token
+## 1. Cloudflare Builds (git connected — no API token needed)
 
-1. Go to https://dash.cloudflare.com/profile/api-tokens
-2. Click "Create Token"
-3. Use "Edit Cloudflare Workers" template, or create custom with:
-   - **Account: Workers Scripts: Edit**
-   - **Account: Workers KV Storage: Edit**
-   - **Account: Workers AI: Read**
-4. Set Account Resources to your account
-5. Copy the token
+The worker is connected to the GitHub repository via Cloudflare Builds.
+Push to `main` with changes in `worker/` triggers automatic deploy.
 
-## 2. Set GitHub Secrets
+No API token or GitHub secrets required.
 
-```bash
-gh secret set CLOUDFLARE_API_TOKEN --repo altcar/rotorops
-# paste your token when prompted
+## 2. Manual deploy (optional)
 
-gh secret set CLOUDFLARE_ACCOUNT_ID --repo altcar/rotorops
-# value: 4012f7f23d815ed28c0f45e8ce57cd3e
-```
-
-## 3. Deploy
-
-Push to `main` — GitHub Actions will automatically deploy the worker.
-
-Or deploy manually:
 ```bash
 cd worker
 npm install -g wrangler
 wrangler deploy
 ```
+
+## 3. Enable GitHub Pages
+
+Go to Settings → Pages → Source: "Deploy from a branch" → Branch: main, Folder: /docs
 
 ## 4. Enable GitHub Pages
 
