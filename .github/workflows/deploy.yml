@@ -1,4 +1,4 @@
-name: Deploy RotorOps Worker
+name: Deploy aeroops Worker
 
 on:
   push:

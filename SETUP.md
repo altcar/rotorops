@@ -30,7 +30,7 @@ Go to Settings → Pages → Source: "Deploy from a branch" → Branch: main, Fo
 
 ## Live URLs
 
-- **Service:** https://rotorops.hheylau.workers.dev
+- **Service:** https://aeroops.hheylau.workers.dev
 - **GitHub Pages:** https://altcar.github.io/rotorops/
 - **GitHub Repo:** https://github.com/altcar/rotorops
 
