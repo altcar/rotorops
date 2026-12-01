@@ -1,10 +1,10 @@
-# RotorOps — Flight Operations Gateway for Drone & Robotics Enthusiasts
+# AeroOps — Flight Operations Gateway for Drone & Robotics Enthusiasts
 
-[![Deploy](https://github.com/altcar/rotorops/actions/workflows/deploy.yml/badge.svg)](https://github.com/altcar/rotorops/actions/workflows/deploy.yml)
+[![Deploy](https://github.com/altcar/AeroOps/actions/workflows/deploy.yml/badge.svg)](https://github.com/altcar/AeroOps/actions/workflows/deploy.yml)
 
-**Live service:** https://rotorops.hheylau.workers.dev
+**Live service:** https://AeroOps.hheylau.workers.dev
 
-RotorOps is a cloud backend gateway for drone and robotics fleets. It ingests telemetry, runs sensor fusion (Madgwick AHRS), performs PID auto-tuning from flight logs, provides an AI copilot, and maintains a tamper-evident audit trail.
+AeroOps is a cloud backend gateway for drone and robotics fleets. It ingests telemetry, runs sensor fusion (Madgwick AHRS), performs PID auto-tuning from flight logs, provides an AI copilot, and maintains a tamper-evident audit trail.
 
 ## Features
 
@@ -21,7 +21,7 @@ RotorOps is a cloud backend gateway for drone and robotics fleets. It ingests te
 
 ## Market gap
 
-Existing tools are either closed SaaS (FPVTune) or offline CLI (smarttune-cli). RotorOps is an open, cloud-native gateway combining telemetry, sensor fusion, control tuning, AI copilot, and audit — for hobbyist and commercial drone/robot builders.
+Existing tools are either closed SaaS (FPVTune) or offline CLI (smarttune-cli). AeroOps is an open, cloud-native gateway combining telemetry, sensor fusion, control tuning, AI copilot, and audit — for hobbyist and commercial drone/robot builders.
 
 ## Architecture
 

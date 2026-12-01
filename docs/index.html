@@ -3,52 +3,102 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RotorOps — Flight Operations Gateway for Drone & Robotics</title>
-  <meta name="description" content="Cloud backend gateway for drone and robotics fleets. Telemetry ingestion, sensor fusion, PID auto-tuning, AI copilot, tamper-evident audit log.">
+  <title>AeroOps — Flight Operations Gateway</title>
+  <meta name="description" content="Cloud backend gateway for drone and robotics fleets. Telemetry, sensor fusion, PID tuning, AI copilot, audit.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#0b1220; --card:#141c2e; --border:#2a3550; --accent:#4fd1a5; --text:#e6eaf2; --muted:#9aa4bf; }
+    :root {
+      --bg: #0a0e1a;
+      --bg2: #0f1629;
+      --card: #131b2e;
+      --border: #1e2a45;
+      --accent: #3b82f6;
+      --accent2: #06b6d4;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --white: #ffffff;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-    nav { padding: 20px 0; border-bottom: 1px solid var(--border); }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+    nav { padding: 24px 0; position: fixed; top: 0; width: 100%; background: rgba(10,14,26,0.8); backdrop-filter: blur(12px); z-index: 100; border-bottom: 1px solid var(--border); }
     nav .container { display: flex; justify-content: space-between; align-items: center; }
-    nav a { color: var(--text); text-decoration: none; margin-left: 20px; }
-    nav a:hover { color: var(--accent); }
-    .logo { font-size: 1.4rem; font-weight: 700; color: var(--accent); }
-    hero { display: block; padding: 80px 0 60px; text-align: center; }
-    hero h1 { font-size: 3rem; margin-bottom: 16px; }
-    hero h1 span { color: var(--accent); }
-    hero p { font-size: 1.2rem; color: var(--muted); max-width: 700px; margin: 0 auto 32px; }
-    .btn { display: inline-block; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; margin: 8px; }
-    .btn-primary { background: var(--accent); color: #0b1220; }
-    .btn-secondary { border: 1px solid var(--accent); color: var(--accent); }
-    section { padding: 60px 0; }
-    h2 { font-size: 2rem; margin-bottom: 12px; text-align: center; }
-    .subtitle { text-align: center; color: var(--muted); margin-bottom: 40px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
-    .card h3 { color: var(--accent); margin-bottom: 8px; }
-    .card .price { font-size: 2.5rem; font-weight: 700; margin: 16px 0; }
-    .card .price span { font-size: 1rem; color: var(--muted); font-weight: 400; }
-    .card ul { list-style: none; margin: 16px 0; }
-    .card ul li { padding: 6px 0; border-bottom: 1px solid var(--border); }
-    .card ul li:last-child { border: none; }
-    .card ul li::before { content: "✓ "; color: var(--accent); }
-    .contact { text-align: center; }
-    .contact a { color: var(--accent); }
-    footer { padding: 40px 0; border-top: 1px solid var(--border); text-align: center; color: var(--muted); }
-    .badge { display: inline-block; background: var(--accent); color: #0b1220; padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; margin-bottom: 12px; }
+    .logo { font-size: 1.3rem; font-weight: 700; color: var(--white); letter-spacing: -0.02em; }
+    .logo span { color: var(--accent); }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 32px; font-size: 0.9rem; transition: color 0.2s; }
+    nav a:hover { color: var(--white); }
+    .nav-cta { background: var(--accent); color: var(--white); padding: 8px 20px; border-radius: 6px; font-weight: 500; }
+    .nav-cta:hover { background: #2563eb; color: var(--white); }
+
+    hero { display: block; padding: 180px 0 120px; text-align: center; position: relative; overflow: hidden; }
+    hero::before { content: ''; position: absolute; top: -200px; left: 50%; transform: translateX(-50%); width: 800px; height: 800px; background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%); pointer-events: none; }
+    hero .badge { display: inline-block; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3); color: var(--accent); padding: 6px 16px; border-radius: 100px; font-size: 0.8rem; font-weight: 500; margin-bottom: 24px; letter-spacing: 0.05em; text-transform: uppercase; }
+    hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 24px; }
+    hero h1 .grad { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    hero p { font-size: 1.2rem; color: var(--muted); max-width: 640px; margin: 0 auto 40px; }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: all 0.2s; }
+    .btn-primary { background: var(--accent); color: var(--white); }
+    .btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    section { padding: 100px 0; }
+    .section-label { font-size: 0.8rem; color: var(--accent); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .subtitle { color: var(--muted); font-size: 1.1rem; max-width: 600px; margin-bottom: 48px; }
+    .center { text-align: center; }
+    .center .subtitle { margin-left: auto; margin-right: auto; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; transition: border-color 0.2s, transform 0.2s; }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card-icon { width: 40px; height: 40px; background: rgba(59,130,246,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; font-size: 1.2rem; }
+    .card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
+    .price-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 36px; position: relative; }
+    .price-card.featured { border-color: var(--accent); }
+    .price-card.featured::before { content: 'Popular'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--white); padding: 4px 16px; border-radius: 100px; font-size: 0.75rem; font-weight: 600; }
+    .price-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .price { font-size: 3rem; font-weight: 700; letter-spacing: -0.02em; margin: 20px 0 4px; }
+    .price span { font-size: 1rem; color: var(--muted); font-weight: 400; }
+    .price-card ul { list-style: none; margin: 24px 0; }
+    .price-card ul li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; color: var(--muted); }
+    .price-card ul li:last-child { border: none; }
+    .price-card ul li::before { content: "✓ "; color: var(--accent); font-weight: 600; }
+    .price-card .btn { width: 100%; justify-content: center; margin-top: 8px; }
+
+    .contact-section { text-align: center; padding: 80px 0; }
+    .contact-section h2 { margin-bottom: 16px; }
+    .contact-section p { color: var(--muted); margin-bottom: 32px; }
+    .contact-links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+    .contact-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .contact-links a:hover { color: var(--accent); }
+
+    footer { padding: 40px 0; border-top: 1px solid var(--border); }
+    footer .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    footer p { color: var(--muted); font-size: 0.85rem; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 768px) {
+      hero h1 { font-size: 2.2rem; }
+      nav a { margin-left: 16px; font-size: 0.8rem; }
+    }
   </style>
 </head>
 <body>
   <nav>
     <div class="container">
-      <div class="logo">RotorOps</div>
+      <div class="logo">Aero<span>Ops</span></div>
       <div>
         <a href="#features">Features</a>
         <a href="#pricing">Pricing</a>
         <a href="#contact">Contact</a>
-        <a href="https://rotorops.hheylau.workers.dev/dashboard">Dashboard</a>
+        <a href="https://rotorops.hheylau.workers.dev/dashboard" class="nav-cta">Dashboard</a>
       </div>
     </div>
   </nav>
@@ -56,39 +106,48 @@
   <hero>
     <div class="container">
       <div class="badge">Flight Operations Gateway</div>
-      <h1>Control systems <span>as a service</span> for drones & robots</h1>
-      <p>Telemetry ingestion, Madgwick sensor fusion, PID auto-tuning, AI copilot, and tamper-evident audit logs — built for drone and robotics enthusiasts.</p>
-      <a href="https://rotorops.hheylau.workers.dev/dashboard" class="btn btn-primary">Try the Dashboard</a>
-      <a href="#pricing" class="btn btn-secondary">View Pricing</a>
+      <h1>Telemetry, fusion, and <span class="grad">control tuning</span> for drone fleets</h1>
+      <p>A cloud backend gateway that turns raw flight data into actionable control insights. Built for drone and robotics enthusiasts.</p>
+      <div class="hero-btns">
+        <a href="https://rotorops.hheylau.workers.dev/dashboard" class="btn btn-primary">Open Dashboard</a>
+        <a href="#pricing" class="btn btn-ghost">View Pricing</a>
+      </div>
     </div>
   </hero>
 
   <section id="features">
     <div class="container">
-      <h2>What RotorOps does</h2>
-      <p class="subtitle">A cloud backend gateway that turns raw flight data into actionable control insights.</p>
+      <div class="section-label">Features</div>
+      <h2>Everything you need to tune and monitor your fleet</h2>
+      <p class="subtitle">A cloud backend that handles telemetry ingestion, sensor fusion, PID auto-tuning, AI copilot, and compliance audit logs.</p>
       <div class="grid">
         <div class="card">
+          <div class="card-icon">📡</div>
           <h3>Telemetry ingestion</h3>
           <p>Batched IMU, GPS, battery, motor data. Validated and stored per flight session. Protocol-agnostic JSON schema.</p>
         </div>
         <div class="card">
+          <div class="card-icon">🧭</div>
           <h3>Sensor fusion</h3>
           <p>Madgwick AHRS runs on raw gyro/accel data → clean roll/pitch/yaw estimates. Detect drift and vibration.</p>
         </div>
         <div class="card">
+          <div class="card-icon">⚙️</div>
           <h3>PID auto-tuning</h3>
           <p>FFT gyro analysis finds resonance peaks. Ziegler-Nichols suggests gains. Step-response metrics validate the tune.</p>
         </div>
         <div class="card">
+          <div class="card-icon">🤖</div>
           <h3>AI copilot</h3>
           <p>Ask "why is my roll oscillating?" and get context-aware answers from your flight data.</p>
         </div>
         <div class="card">
+          <div class="card-icon">📋</div>
           <h3>Audit log</h3>
           <p>SHA-256 hash-chained, tamper-evident trail for compliance, insurance, and post-incident analysis.</p>
         </div>
         <div class="card">
+          <div class="card-icon">🔌</div>
           <h3>MCP access</h3>
           <p>AI agents (Claude, OpenCode) can query telemetry, run fusion, run tuning, and read audit logs via JSON-RPC.</p>
         </div>
@@ -97,11 +156,12 @@
   </section>
 
   <section id="pricing">
-    <div class="container">
-      <h2>Pricing</h2>
-      <p class="subtitle">Start free. Scale as your fleet grows.</p>
-      <div class="grid">
-        <div class="card">
+    <div class="container center">
+      <div class="section-label">Pricing</div>
+      <h2>Start free. Scale as your fleet grows.</h2>
+      <p class="subtitle">No hidden fees. Cancel anytime.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
           <h3>Hobbyist</h3>
           <div class="price">$0 <span>/ month</span></div>
           <ul>
@@ -111,9 +171,9 @@
             <li>Sensor fusion + basic tuning</li>
             <li>Community support</li>
           </ul>
-          <a href="mailto:connecti@shalev.eu.org?subject=RotorOps%20Hobbyist" class="btn btn-secondary">Get started</a>
+          <a href="mailto:connecti@shalev.eu.org?subject=AeroOps%20Hobbyist" class="btn btn-ghost">Get started</a>
         </div>
-        <div class="card">
+        <div class="price-card featured">
           <h3>Builder</h3>
           <div class="price">$19 <span>/ month</span></div>
           <ul>
@@ -124,9 +184,9 @@
             <li>Audit log export</li>
             <li>Email support</li>
           </ul>
-          <a href="mailto:connecti@shalev.eu.org?subject=RotorOps%20Builder" class="btn btn-primary">Subscribe</a>
+          <a href="mailto:connecti@shalev.eu.org?subject=AeroOps%20Builder" class="btn btn-primary">Subscribe</a>
         </div>
-        <div class="card">
+        <div class="price-card">
           <h3>Fleet</h3>
           <div class="price">$99 <span>/ month</span></div>
           <ul>
@@ -137,31 +197,29 @@
             <li>Compliance audit export</li>
             <li>Priority support + onboarding</li>
           </ul>
-          <a href="mailto:connecti@shalev.eu.org?subject=RotorOps%20Fleet" class="btn btn-primary">Contact sales</a>
+          <a href="mailto:connecti@shalev.eu.org?subject=AeroOps%20Fleet" class="btn btn-primary">Contact sales</a>
         </div>
       </div>
     </div>
   </section>
 
   <section id="contact">
-    <div class="container contact">
+    <div class="container contact-section">
       <h2>Get in touch</h2>
       <p>Questions, feature requests, or enterprise inquiries?</p>
-      <p style="margin-top: 16px;">
-        <a href="mailto:connecti@shalev.eu.org" class="btn btn-primary">connecti@shalev.eu.org</a>
-      </p>
-      <p style="margin-top: 24px; color: var(--muted);">
-        GitHub: <a href="https://github.com/altcar">github.com/altcar</a> ·
-        LinkedIn: <a href="https://www.linkedin.com/in/shalevl/">linkedin.com/in/shalevl</a>
-      </p>
-      <p style="margin-top: 8px; color: var(--muted);">Bristol, UK</p>
+      <a href="mailto:connecti@shalev.eu.org" class="btn btn-primary">connecti@shalev.eu.org</a>
+      <div class="contact-links">
+        <a href="https://github.com/altcar">GitHub</a>
+        <a href="https://www.linkedin.com/in/shalevl/">LinkedIn</a>
+        <a href="https://rotorops.hheylau.workers.dev">Live Service</a>
+      </div>
     </div>
   </section>
 
   <footer>
     <div class="container">
-      <p>© 2026 Shalev Lau · RotorOps · Bristol, UK</p>
-      <p style="margin-top: 8px;"><a href="https://github.com/altcar/rotorops">GitHub</a> · <a href="https://rotorops.hheylau.workers.dev">Live Service</a></p>
+      <p>© 2026 Shalev Lau · AeroOps · Bristol, UK</p>
+      <p><a href="https://github.com/altcar/rotorops">GitHub</a> · <a href="https://rotorops.hheylau.workers.dev">Live Service</a></p>
     </div>
   </footer>
 </body>
